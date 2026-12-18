@@ -36,7 +36,7 @@ export function Footer() {
           </li>
           <li>
             <a
-              href="https://www.linkedin.com/in/taciosc"
+              href="https://www.linkedin.com/in/taciodesouzacampos/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"

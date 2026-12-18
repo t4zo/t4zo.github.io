@@ -349,76 +349,110 @@ body {
   border-color: var(--accent-primary);
 }
 
-/* Hero-only Precision Crosshair Cursor & Architectural Reticle */
+/* Hero-only Spotlight Lens Cursor */
 @media (hover: hover) and (pointer: fine) {
-  .hero-cursor-zone {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v6M12 16v6M2 12h6M16 12h6' stroke='%23FF7E47' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%23FF7E47'/%3E%3C/svg%3E") 12 12, crosshair;
-  }
-
-  .hero-cursor-zone a,
-  .hero-cursor-zone button,
-  .hero-cursor-zone [data-deck-interactive="true"] {
-    cursor: pointer;
+  .hero-cursor-zone[data-cursor-ready="true"],
+  .hero-cursor-zone[data-cursor-ready="true"] * {
+    cursor: none !important;
   }
 }
 
-.hero-reticle {
+.hero-cursor-dot {
   position: absolute;
   top: 0;
   left: 0;
-  width: 32px;
-  height: 32px;
-  margin-top: -16px;
-  margin-left: -16px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  margin-left: -3px;
   border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 70%, var(--text-primary));
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-primary) 55%, transparent);
   pointer-events: none;
-  z-index: 25;
+  z-index: 35;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 160ms ease,
+    width 180ms ease,
+    height 180ms ease,
+    margin 180ms ease;
+}
+
+.hero-cursor-dot[data-visible="true"] {
+  opacity: 1;
+}
+
+.hero-cursor-dot[data-mode="deck"] {
+  opacity: 0;
+}
+
+.hero-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  margin-left: -17px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 45%, var(--text-primary) 25%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-primary) 12%, transparent) 0%,
+    transparent 72%
+  );
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 34;
   opacity: 0;
   will-change: transform, opacity;
   transition:
     opacity 180ms ease,
-    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    margin 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 220ms ease,
-    border-color 220ms ease;
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease,
+    border-color 220ms ease,
+    backdrop-filter 220ms ease;
 }
 
-.hero-reticle::before,
-.hero-reticle::after {
-  content: '';
-  position: absolute;
-  background-color: color-mix(in srgb, var(--accent-primary) 70%, transparent);
-}
-
-.hero-reticle::before {
-  top: 50%;
-  left: -4px;
-  right: -4px;
-  height: 1px;
-  opacity: 0.35;
-}
-
-.hero-reticle::after {
-  left: 50%;
-  top: -4px;
-  bottom: -4px;
-  width: 1px;
-  opacity: 0.35;
-}
-
-.hero-reticle[data-visible="true"] {
+.hero-cursor-ring[data-visible="true"] {
   opacity: 1;
 }
 
-.hero-reticle[data-active="true"] {
-  width: 48px;
-  height: 48px;
-  margin-top: -24px;
-  margin-left: -24px;
-  background-color: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+.hero-cursor-ring[data-mode="action"] {
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  margin-left: -22px;
+  background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
   border-color: var(--accent-primary);
+}
+
+.hero-cursor-ring[data-mode="deck"] {
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  margin-left: -26px;
+  background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+  border-color: var(--accent-primary);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+
+.hero-cursor-ring .hero-cursor-arrow {
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cursor-ring[data-mode="deck"] .hero-cursor-arrow {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* Hero Ambient Stage, Choreography & 3D Deck */

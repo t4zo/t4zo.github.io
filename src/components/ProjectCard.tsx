@@ -12,14 +12,14 @@ export function ProjectCard({
   onInspect,
   priority = false,
 }: ProjectCardProps) {
-  const spanClass =
-    project.bentoSpan === 'wide' ? 'lg:col-span-7' : 'lg:col-span-5'
+  const isCompact = project.bentoSpan === 'compact'
+  const spanClass = isCompact ? 'lg:col-span-5' : 'lg:col-span-7'
 
   return (
     <article
       className={`group zine-card project-surface reveal-card flex flex-col overflow-hidden ${spanClass}`}
     >
-      <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] lg:aspect-auto lg:h-72">
+      <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)]">
         <img
           src={project.image}
           alt={project.alt}
@@ -43,6 +43,30 @@ export function ProjectCard({
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
             {project.summary}
           </p>
+
+          {isCompact ? (
+            <div className="mt-4 space-y-2 border-t border-[var(--border-subtle)]/60 pt-3.5">
+              <ul role="list" className="m-0 space-y-1.5 p-0 list-none">
+                {project.highlights.slice(0, 2).map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-baseline gap-2 text-xs leading-relaxed text-[var(--text-secondary)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="font-mono-label text-[var(--accent-primary)]"
+                    >
+                      —
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="m-0 pt-1 font-mono-label text-[11px] text-[var(--text-muted)]">
+                {project.stack}
+              </p>
+            </div>
+          ) : null}
         </div>
 
         <div className="mt-5 flex items-center gap-5 border-t border-[var(--border-subtle)] pt-4">
