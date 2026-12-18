@@ -9,27 +9,27 @@ export const Route = createFileRoute('/')({
   component: HomePage,
 })
 
-const PROCESS_PILLARS = [
+const ABOUT_CHAPTERS = [
   {
-    numeral: 'I.',
-    title: 'Arquitetura que não trava o time',
+    index: '01',
+    tag: 'Atuação',
+    title: 'Do rascunho até a produção',
     description:
-      'Código tipado, rotas previsíveis e componentes pequenos para facilitar a manutenção meses depois.',
-    footer: 'React · TypeScript · TanStack',
+      'Arquitetura front-end, componentes reutilizáveis e cuidado com os estados que ficam fora do protótipo — carregamento, teclado, foco e erros claros.',
   },
   {
-    numeral: 'II.',
-    title: 'Rápido na primeira visita',
+    index: '02',
+    tag: 'Bagagem',
+    title: 'Contextos reais e variados',
     description:
-      'HTML enxuto, imagens dimensionadas e animações na GPU para abrir sem engasgo em qualquer tela.',
-    footer: 'SSR · Prerender · Core Web Vitals',
+      'Pagamentos Open Banking nos EUA e na Europa, e-commerce de educação médica, plataforma escolar e app móvel de comunicação alternativa.',
   },
   {
-    numeral: 'III.',
-    title: 'Acessível desde o rascunho',
+    index: '03',
+    tag: 'Ferramentas',
+    title: 'Stack moderna, sem exagero',
     description:
-      'Navegação por teclado, foco visível e contraste testado entram junto com o layout, não depois.',
-    footer: 'WCAG 2.2 · HTML Semântico',
+      'React, TypeScript, TanStack, Next.js, Tailwind CSS e Node.js — priorizando padrões web consolidados (WCAG 2.2) antes de adicionar complexidade.',
   },
 ] as const
 
@@ -75,64 +75,66 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Architectural 3-Column Hairline Poster Matrix */}
+      {/* Swiss Editorial Sobre: 3+9 Lead & 3+4+5 Horizontal Ledger */}
       <section
         id="sobre"
         aria-labelledby="sobre-heading"
         className="mx-auto max-w-6xl px-4 sm:px-6"
       >
         <div className="border-t border-[var(--border-subtle)] py-16 sm:py-24">
-          <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-xl">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+            <div className="lg:col-span-3">
               <h2
                 id="sobre-heading"
-                className="font-display text-3xl leading-[1.1] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+                className="m-0 font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl"
               >
-                Menos burocracia, mais{' '}
-                <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
-                  produto funcionando.
-                </span>
+                Sobre
               </h2>
+              <p className="m-0 mt-1.5 font-mono-label text-xs text-[var(--text-muted)]">
+                Desde 2016 · Web &amp; Mobile
+              </p>
             </div>
 
-            <p className="m-0 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Em dez anos construindo para web e mobile, aprendi que software bom nasce quando engenharia e design conversam cedo — sem empurrar complexidade para quem vai usar.
-            </p>
+            <div className="lg:col-span-9">
+              <p className="m-0 font-display text-xl leading-[1.35] font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl lg:text-[1.75rem]">
+                Construo produtos para web e mobile há dez anos — tanto tirando ideias do zero quanto evoluindo fluxos críticos em produção.{' '}
+                <span className="font-normal text-[var(--text-secondary)]">
+                  Meu foco é entregar interfaces rápidas, acessíveis e apoiadas em{' '}
+                </span>
+                <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
+                  código simples de manter.
+                </span>
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] md:grid-cols-3 md:divide-x md:divide-y-0">
-            {PROCESS_PILLARS.map((pillar, index) => {
-              const padClass =
-                index === 0
-                  ? 'py-8 md:pr-8'
-                  : index === 1
-                    ? 'py-8 md:px-8'
-                    : 'py-8 md:pl-8'
+          <dl className="m-0 mt-12 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+            {ABOUT_CHAPTERS.map((chapter) => (
+              <div
+                key={chapter.index}
+                className="group relative grid grid-cols-1 gap-2 py-6 sm:py-7 lg:grid-cols-12 lg:items-baseline lg:gap-8 before:pointer-events-none before:absolute before:-top-px before:left-0 before:h-[1.5px] before:w-full before:origin-left before:scale-x-0 before:bg-[var(--accent-primary)] before:transition-transform before:duration-300 motion-safe:hover:before:scale-x-100"
+              >
+                <dt className="flex items-baseline gap-2.5 lg:col-span-3">
+                  <span className="font-mono-label text-xs font-medium text-[var(--accent-primary)]">
+                    {chapter.index}
+                  </span>
+                  <span className="font-mono-label text-xs uppercase tracking-wider text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-primary)]">
+                    {chapter.tag}
+                  </span>
+                </dt>
 
-              return (
-                <article
-                  key={pillar.numeral}
-                  className={`flex flex-col justify-between ${padClass}`}
-                >
-                  <div>
-                    <span className="font-serif-editorial text-3xl italic text-[var(--accent-primary)]">
-                      {pillar.numeral}
-                    </span>
-                    <h3 className="mt-3 font-display text-xl font-bold tracking-tight text-[var(--text-primary)]">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {pillar.description}
-                    </p>
-                  </div>
+                <dd className="m-0 lg:col-span-4">
+                  <span className="block font-display text-lg font-bold tracking-tight text-[var(--text-primary)] transition-transform duration-200 motion-safe:group-hover:translate-x-0.5">
+                    {chapter.title}
+                  </span>
+                </dd>
 
-                  <p className="mt-6 mb-0 font-mono-label text-xs text-[var(--text-muted)]">
-                    {pillar.footer}
-                  </p>
-                </article>
-              )
-            })}
-          </div>
+                <dd className="m-0 text-sm leading-relaxed text-[var(--text-secondary)] lg:col-span-5">
+                  {chapter.description}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
