@@ -39,8 +39,8 @@ export const Route = createRootRoute({
       { property: 'og:image', content: '/assets/images/trustly.png' },
     ],
     links: [
-      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=3' },
-      { rel: 'alternate icon', href: '/favicon.ico?v=3' },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=4' },
+      { rel: 'alternate icon', href: '/favicon.ico?v=4' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
         rel: 'preconnect',

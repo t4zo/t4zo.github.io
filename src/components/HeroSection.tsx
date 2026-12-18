@@ -283,47 +283,31 @@ export function HeroSection({
               Sou Tácio Campos, engenheiro de software desde 2016. Construo produtos digitais rápidos, acessíveis e fáceis de manter — do primeiro rascunho até a produção.
             </p>
 
-            {/* Paired 2-Column Architectural Action Dock */}
-            <div className="hero-beat-3 mt-9 grid max-w-lg grid-cols-1 gap-3.5 sm:grid-cols-2">
-              <a
-                href="#projetos"
-                className="group flex min-h-[58px] items-center justify-between gap-3 rounded-xl border border-[var(--border-strong)]/20 bg-[var(--bg-surface)]/85 px-4 py-3 no-underline backdrop-blur-sm transition-all duration-200 hover:border-[var(--accent-primary)] motion-safe:hover:-translate-y-0.5"
-              >
-                <div>
-                  <span className="block font-mono-label text-[11px] text-[var(--text-muted)]">
-                    04 selecionados
-                  </span>
-                  <span className="block font-display text-sm font-bold text-[var(--text-primary)]">
-                    Ver projetos
-                  </span>
-                </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg-surface-alt)] text-[var(--text-primary)] transition-colors group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-on-primary)]">
-                  <ArrowDown
-                    className="h-4 w-4 transition-transform motion-safe:group-hover:translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
-              </a>
-
+            {/* Clean Asymmetric Editorial Action Row */}
+            <div className="hero-beat-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 to="/contact"
-                className="group flex min-h-[58px] items-center justify-between gap-3 rounded-xl border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-4 py-3 text-[var(--accent-on-primary)] no-underline transition-all duration-200 hover:brightness-105 motion-safe:hover:-translate-y-0.5"
+                className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-5 py-2.5 font-display text-sm font-bold text-[var(--accent-on-primary)] no-underline transition-all duration-150 hover:brightness-105 active:translate-y-px"
               >
-                <div>
-                  <span className="block font-mono-label text-[11px] opacity-80">
-                    Projetos &amp; times
-                  </span>
-                  <span className="block font-display text-sm font-bold">
-                    Entrar em contato
-                  </span>
-                </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/15">
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
+                <span>Entrar em contato</span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </Link>
+
+              <a
+                href="#projetos"
+                className="group inline-flex min-h-[46px] items-center gap-2 px-1 font-display text-sm font-bold text-[var(--text-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+              >
+                <span className="underline decoration-[var(--border-strong)]/35 decoration-[1.5px] underline-offset-[6px] transition-colors group-hover:decoration-[var(--accent-primary)]">
+                  Ver projetos
+                </span>
+                <ArrowDown
+                  className="h-4 w-4 shrink-0 text-[var(--accent-primary)] transition-transform duration-200 motion-safe:group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
           </div>
 

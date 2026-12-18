@@ -146,59 +146,59 @@ function ContactPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-5 sm:px-6 lg:py-4">
-      <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+      <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
         {/* Left editorial column */}
-        <div className="flex flex-col items-start justify-between py-1 lg:col-span-5">
+        <div className="flex flex-col items-start lg:col-span-5">
           <div>
-            <div>
-              <h1
-                id="main-title"
-                tabIndex={-1}
-                className="font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem]"
-              >
-                Vamos conversar sobre o seu{' '}
-                <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
-                  próximo passo?
-                </span>
-              </h1>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                Aberto a novos projetos, posições de engenharia e consultorias técnicas. Me conte o contexto e eu respondo direto por e-mail.
-              </p>
-            </div>
-
-            <dl className="m-0 mt-6 space-y-3.5 border-l-2 border-[var(--border-subtle)] pl-4">
-              {CONTACT_INFO.map((item) => (
-                <div key={item.label}>
-                  <dt className="flex items-baseline gap-2">
-                    <span className="font-mono-label text-[11px] text-[var(--accent-primary)]">
-                      {item.index}
-                    </span>
-                    <span className="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                      {item.label}
-                    </span>
-                  </dt>
-                  <dd className="m-0 mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <h1
+              id="main-title"
+              tabIndex={-1}
+              className="font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem]"
+            >
+              Vamos conversar sobre o seu{' '}
+              <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
+                próximo passo?
+              </span>
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              Aberto a novos projetos, posições de engenharia e consultorias técnicas. Me conte o contexto e eu respondo direto por e-mail.
+            </p>
           </div>
+
+          <dl className="m-0 mt-6 space-y-3.5 border-l-2 border-[var(--border-subtle)] pl-4">
+            {CONTACT_INFO.map((item) => (
+              <div key={item.label}>
+                <dt className="flex items-baseline gap-2">
+                  <span className="font-mono-label text-[11px] text-[var(--accent-primary)]">
+                    {item.index}
+                  </span>
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                    {item.label}
+                  </span>
+                </dt>
+                <dd className="m-0 mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
           <Link
             to="/"
-            className="group mt-6 inline-flex min-h-[42px] items-center gap-2.5 self-start rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 px-4 text-xs font-semibold text-[var(--text-secondary)] no-underline transition-all duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+            className="group mt-5 inline-flex min-h-[40px] items-center gap-2 self-start text-sm font-medium text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
           >
             <ArrowLeft
-              className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover:-translate-x-0.5"
+              className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:-translate-x-1"
               aria-hidden="true"
             />
-            <span>Voltar ao início</span>
+            <span className="underline decoration-[var(--border-strong)]/35 decoration-[1.5px] underline-offset-[5px] transition-colors group-hover:decoration-[var(--accent-primary)]">
+              Voltar ao início
+            </span>
           </Link>
         </div>
 
         {/* Right form column */}
-        <div className="zine-card p-5 sm:p-6 lg:col-span-7">
+        <div className="zine-card p-5 sm:px-6 sm:py-5 lg:col-span-7">
           <div className="border-b border-[var(--border-subtle)] pb-3.5">
             <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
               Envie uma mensagem
@@ -212,7 +212,7 @@ function ContactPage() {
             method="post"
             noValidate
             onSubmit={handleSubmit}
-            className="mt-4 space-y-4"
+            className="mt-3.5 space-y-3.5"
           >
             <div>
               <span
@@ -363,7 +363,7 @@ function ContactPage() {
               ) : null}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)]/70 pt-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
               <div role="status" aria-live="polite" className="min-w-0 flex-1">
                 {status ? (
                   <p
@@ -392,15 +392,13 @@ function ContactPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="group ml-auto inline-flex min-h-[46px] w-full items-center justify-between gap-3.5 rounded-xl border border-[var(--accent-primary)] bg-[var(--accent-primary)] py-2 pr-2.5 pl-4 font-display text-sm font-bold text-[var(--accent-on-primary)] shadow-[0_8px_20px_-6px_color-mix(in_srgb,var(--accent-primary)_50%,transparent)] transition-all duration-200 hover:brightness-105 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 disabled:pointer-events-none disabled:opacity-60 sm:w-auto sm:justify-center cursor-pointer"
+                className="group ml-auto inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-5 py-2.5 font-display text-sm font-bold text-[var(--accent-on-primary)] transition-all duration-150 hover:brightness-105 active:translate-y-px disabled:pointer-events-none disabled:opacity-60 sm:w-auto cursor-pointer"
               >
                 <span>{submitting ? 'Enviando...' : 'Enviar mensagem'}</span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/15 transition-colors group-hover:bg-black/22">
-                  <Send
-                    className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
+                <Send
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </form>
