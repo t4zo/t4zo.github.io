@@ -29,7 +29,7 @@ const ABOUT_CHAPTERS = [
     tag: 'Ferramentas',
     title: 'Stack moderna, sem exagero',
     description:
-      'JavaScript e TypeScript de ponta a ponta (React, TanStack, Next.js e Node.js) e .NET no back-end — priorizando padrões sólidos e acessibilidade (WCAG 2.2).',
+      'Front-end em React, TypeScript, TanStack e Next.js, e back-end tanto com JavaScript/Node.js quanto com .NET — priorizando padrões sólidos e acessibilidade (WCAG 2.2).',
   },
 ] as const
 

@@ -23,7 +23,7 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'Portfólio de Tácio de Souza Campos (@t4zo): engenharia de software full-stack (front-end e back-end com JavaScript, TypeScript e .NET), performance e acessibilidade WCAG.',
+          'Portfólio de Tácio de Souza Campos (@t4zo): engenharia de software full-stack — front-end em React/TypeScript e back-end em JavaScript/Node.js e .NET.',
       },
       { property: 'og:type', content: 'website' },
       { property: 'og:locale', content: 'pt_BR' },
