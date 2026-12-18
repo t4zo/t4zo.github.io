@@ -145,57 +145,60 @@ function ContactPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-5 sm:px-6 lg:py-4">
-      <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-        {/* Left editorial column */}
-        <div className="flex flex-col items-start lg:col-span-5">
-          <div>
-            <h1
-              id="main-title"
-              tabIndex={-1}
-              className="font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem]"
-            >
-              Vamos conversar sobre o seu{' '}
-              <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
-                próximo passo?
-              </span>
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Aberto a novos projetos, posições de engenharia e consultorias técnicas. Me conte o contexto e eu respondo direto por e-mail.
-            </p>
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pt-3 pb-5 sm:px-6 sm:pt-4 lg:pb-4">
+      <div className="flex items-center">
+        <Link
+          to="/"
+          className="group inline-flex min-h-[38px] items-center gap-2 text-sm font-medium text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+        >
+          <ArrowLeft
+            className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:-translate-x-1"
+            aria-hidden="true"
+          />
+          <span className="underline decoration-[var(--border-strong)]/35 decoration-[1.5px] underline-offset-[5px] transition-colors group-hover:decoration-[var(--accent-primary)]">
+            Voltar ao início
+          </span>
+        </Link>
+      </div>
+
+      <div className="flex flex-1 items-center py-2">
+        <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          {/* Left editorial column */}
+          <div className="flex flex-col items-start lg:col-span-5">
+            <div>
+              <h1
+                id="main-title"
+                tabIndex={-1}
+                className="font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem]"
+              >
+                Vamos conversar sobre o seu{' '}
+                <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
+                  próximo passo?
+                </span>
+              </h1>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                Aberto a novos projetos, posições de engenharia e consultorias técnicas. Me conte o contexto e eu respondo direto por e-mail.
+              </p>
+            </div>
+
+            <dl className="m-0 mt-6 space-y-3.5 border-l-2 border-[var(--border-subtle)] pl-4">
+              {CONTACT_INFO.map((item) => (
+                <div key={item.label}>
+                  <dt className="flex items-baseline gap-2">
+                    <span className="font-mono-label text-[11px] text-[var(--accent-primary)]">
+                      {item.index}
+                    </span>
+                    <span className="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                      {item.label}
+                    </span>
+                  </dt>
+                  <dd className="m-0 mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-
-          <dl className="m-0 mt-6 space-y-3.5 border-l-2 border-[var(--border-subtle)] pl-4">
-            {CONTACT_INFO.map((item) => (
-              <div key={item.label}>
-                <dt className="flex items-baseline gap-2">
-                  <span className="font-mono-label text-[11px] text-[var(--accent-primary)]">
-                    {item.index}
-                  </span>
-                  <span className="font-display text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                    {item.label}
-                  </span>
-                </dt>
-                <dd className="m-0 mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[13px]">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <Link
-            to="/"
-            className="group mt-5 inline-flex min-h-[40px] items-center gap-2 self-start text-sm font-medium text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
-          >
-            <ArrowLeft
-              className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:-translate-x-1"
-              aria-hidden="true"
-            />
-            <span className="underline decoration-[var(--border-strong)]/35 decoration-[1.5px] underline-offset-[5px] transition-colors group-hover:decoration-[var(--accent-primary)]">
-              Voltar ao início
-            </span>
-          </Link>
-        </div>
 
         {/* Right form column */}
         <div className="zine-card p-5 sm:px-6 sm:py-5 lg:col-span-7">
@@ -403,6 +406,7 @@ function ContactPage() {
             </div>
           </form>
         </div>
+      </div>
       </div>
     </main>
   )
