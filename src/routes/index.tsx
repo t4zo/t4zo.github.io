@@ -47,9 +47,9 @@ function HomePage() {
       <section
         id="projetos"
         aria-labelledby="projetos-heading"
-        className="mx-auto max-w-6xl px-4 sm:px-6"
+        className="bg-[var(--bg-section-projects)]"
       >
-        <div className="py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4">
             <h2
               id="projetos-heading"
@@ -79,9 +79,9 @@ function HomePage() {
       <section
         id="sobre"
         aria-labelledby="sobre-heading"
-        className="mx-auto max-w-6xl px-4 sm:px-6"
+        className="border-y border-[var(--border-subtle)] bg-[var(--bg-section-about)]"
       >
-        <div className="border-t border-[var(--border-subtle)] py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
             <div className="lg:col-span-3">
               <h2
@@ -141,9 +141,13 @@ function HomePage() {
       {/* Open Editorial Closing CTA (No GitHub link) */}
       <section
         aria-labelledby="cta-heading"
-        className="mx-auto max-w-6xl px-4 sm:px-6"
+        className="relative overflow-hidden bg-[var(--bg-section-cta)]"
       >
-        <div className="border-t border-[var(--border-subtle)] py-20 sm:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(560px_circle_at_82%_50%,color-mix(in_srgb,var(--accent-primary)_4%,transparent),transparent_70%)]"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-xl">
               <h2

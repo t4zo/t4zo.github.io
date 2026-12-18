@@ -38,6 +38,13 @@
   --scroll-thumb-light: #A39D90;
   --scroll-thumb-dark: #3D3B35;
 
+  --bg-section-projects-light: #F4EFE5;
+  --bg-section-projects-dark: #141311;
+  --bg-section-about-light: #EFEAE0;
+  --bg-section-about-dark: #181714;
+  --bg-section-cta-light: #F8F5EE;
+  --bg-section-cta-dark: #131210;
+
   /* Fallback defaults (light) */
   --bg-canvas: var(--bg-canvas-light);
   --bg-surface: var(--bg-surface-light);
@@ -52,6 +59,9 @@
   --accent-soft: var(--accent-soft-light);
   --accent-teal: var(--accent-teal-light);
   --scroll-thumb: var(--scroll-thumb-light);
+  --bg-section-projects: var(--bg-section-projects-light);
+  --bg-section-about: var(--bg-section-about-light);
+  --bg-section-cta: var(--bg-section-cta-light);
 
   @supports (color: light-dark(white, black)) {
     --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
@@ -67,6 +77,9 @@
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
     --accent-teal: light-dark(var(--accent-teal-light), var(--accent-teal-dark));
     --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+    --bg-section-projects: light-dark(var(--bg-section-projects-light), var(--bg-section-projects-dark));
+    --bg-section-about: light-dark(var(--bg-section-about-light), var(--bg-section-about-dark));
+    --bg-section-cta: light-dark(var(--bg-section-cta-light), var(--bg-section-cta-dark));
   }
 
   --shadow-card: 0 1px 2px rgb(23 22 20 / 0.04);
@@ -92,6 +105,9 @@
       --accent-soft: var(--accent-soft-dark);
       --accent-teal: var(--accent-teal-dark);
       --scroll-thumb: var(--scroll-thumb-dark);
+      --bg-section-projects: var(--bg-section-projects-dark);
+      --bg-section-about: var(--bg-section-about-dark);
+      --bg-section-cta: var(--bg-section-cta-dark);
     }
   }
 
