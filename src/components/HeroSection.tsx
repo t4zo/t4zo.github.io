@@ -8,7 +8,6 @@ import {
 import { Link } from '@tanstack/react-router'
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   ChevronRight,
   Pause,
@@ -21,7 +20,14 @@ type HeroSectionProps = {
   onInspectProject: (project: Project) => void
 }
 
-type CursorMode = 'default' | 'action' | 'deck'
+type TrailPoint = {
+  x: number
+  y: number
+  t: number
+}
+
+const TRAIL_LIFETIME_MS = 340
+const TRAIL_MAX_POINTS = 24
 
 export function HeroSection({
   projects,
@@ -32,49 +38,44 @@ export function HeroSection({
   const [isInteracting, setIsInteracting] = useState(false)
   const [isDeckHovered, setIsDeckHovered] = useState(false)
   const [allowsMotion, setAllowsMotion] = useState(false)
-  const [cursorReady, setCursorReady] = useState(false)
 
   const sectionRef = useRef<HTMLElement>(null)
-  const dotRef = useRef<HTMLDivElement>(null)
-  const ringRef = useRef<HTMLDivElement>(null)
+  const trailCanvasRef = useRef<HTMLCanvasElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
 
   const tiltRafRef = useRef<number | null>(null)
-  const cursorRafRef = useRef<number | null>(null)
-  const targetPosRef = useRef({ x: 0, y: 0, active: false })
-  const ringPosRef = useRef({ x: 0, y: 0 })
+  const trailRafRef = useRef<number | null>(null)
+  const trailPointsRef = useRef<TrailPoint[]>([])
 
   useEffect(() => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)')
-    const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)')
-
-    const syncCapabilities = () => {
-      setAllowsMotion(motionQuery.matches)
-      setCursorReady(motionQuery.matches && finePointerQuery.matches)
-    }
-
-    syncCapabilities()
-    motionQuery.addEventListener('change', syncCapabilities)
-    finePointerQuery.addEventListener('change', syncCapabilities)
+    const syncMotion = () => setAllowsMotion(motionQuery.matches)
+    syncMotion()
+    motionQuery.addEventListener('change', syncMotion)
 
     return () => {
-      motionQuery.removeEventListener('change', syncCapabilities)
-      finePointerQuery.removeEventListener('change', syncCapabilities)
+      motionQuery.removeEventListener('change', syncMotion)
       if (tiltRafRef.current !== null) {
         window.cancelAnimationFrame(tiltRafRef.current)
       }
-      if (cursorRafRef.current !== null) {
-        window.cancelAnimationFrame(cursorRafRef.current)
+      if (trailRafRef.current !== null) {
+        window.cancelAnimationFrame(trailRafRef.current)
       }
     }
   }, [])
 
   useEffect(() => {
-    if (!cursorReady && cursorRafRef.current !== null) {
-      window.cancelAnimationFrame(cursorRafRef.current)
-      cursorRafRef.current = null
+    if (!allowsMotion && trailRafRef.current !== null) {
+      window.cancelAnimationFrame(trailRafRef.current)
+      trailRafRef.current = null
+      trailPointsRef.current = []
+      const canvas = trailCanvasRef.current
+      const ctx = canvas?.getContext('2d')
+      if (canvas && ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+      }
     }
-  }, [cursorReady])
+  }, [allowsMotion])
 
   const isAutoPlaying = allowsMotion && !isPaused && !isInteracting
 
@@ -90,22 +91,75 @@ export function HeroSection({
     setActiveIndex((prev) => (prev + 1) % projects.length)
   }
 
-  function startRingLoop() {
-    if (cursorRafRef.current !== null) return
-    const step = () => {
-      const target = targetPosRef.current
-      const current = ringPosRef.current
-      const ring = ringRef.current
-      if (!ring || !target.active) {
-        cursorRafRef.current = null
+  function startTrailLoop() {
+    if (trailRafRef.current !== null) return
+
+    const renderFrame = (now: number) => {
+      const canvas = trailCanvasRef.current
+      const section = sectionRef.current
+      if (!canvas || !section) {
+        trailRafRef.current = null
         return
       }
-      current.x += (target.x - current.x) * 0.22
-      current.y += (target.y - current.y) * 0.22
-      ring.style.transform = `translate3d(${current.x.toFixed(1)}px, ${current.y.toFixed(1)}px, 0)`
-      cursorRafRef.current = window.requestAnimationFrame(step)
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const targetWidth = Math.round(section.clientWidth * dpr)
+      const targetHeight = Math.round(section.clientHeight * dpr)
+      if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+        canvas.width = targetWidth
+        canvas.height = targetHeight
+      }
+
+      const ctx = canvas.getContext('2d')
+      if (!ctx) {
+        trailRafRef.current = null
+        return
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, section.clientWidth, section.clientHeight)
+
+      const activePoints = trailPointsRef.current.filter(
+        (pt) => now - pt.t < TRAIL_LIFETIME_MS,
+      )
+      trailPointsRef.current = activePoints
+
+      if (activePoints.length < 2) {
+        trailRafRef.current = null
+        return
+      }
+
+      ctx.lineCap = 'round'
+      ctx.lineJoin = 'round'
+
+      for (let i = 1; i < activePoints.length; i++) {
+        const prev = activePoints[i - 1]
+        const curr = activePoints[i]
+        const next = activePoints[i + 1]
+        const age = now - curr.t
+        const life = Math.max(0, 1 - age / TRAIL_LIFETIME_MS)
+        const progress = i / (activePoints.length - 1)
+        const alpha = Math.pow(life, 1.6) * progress * 0.28
+
+        if (alpha <= 0.005) continue
+
+        const midX = next ? (curr.x + next.x) * 0.5 : curr.x
+        const midY = next ? (curr.y + next.y) * 0.5 : curr.y
+        const prevMidX = i > 1 ? (prev.x + curr.x) * 0.5 : prev.x
+        const prevMidY = i > 1 ? (prev.y + curr.y) * 0.5 : prev.y
+
+        ctx.beginPath()
+        ctx.moveTo(prevMidX, prevMidY)
+        ctx.quadraticCurveTo(curr.x, curr.y, midX, midY)
+        ctx.strokeStyle = `rgba(235, 110, 58, ${alpha.toFixed(3)})`
+        ctx.lineWidth = 0.6 + progress * 1.6
+        ctx.stroke()
+      }
+
+      trailRafRef.current = window.requestAnimationFrame(renderFrame)
     }
-    cursorRafRef.current = window.requestAnimationFrame(step)
+
+    trailRafRef.current = window.requestAnimationFrame(renderFrame)
   }
 
   function handleSectionPointerMove(event: PointerEvent<HTMLElement>) {
@@ -121,57 +175,19 @@ export function HeroSection({
     if (allowsMotion) {
       section.style.setProperty('--spot-x', `${xPct}%`)
       section.style.setProperty('--spot-y', `${yPct}%`)
-    }
 
-    if (!cursorReady || event.pointerType !== 'mouse') return
-
-    const targetEl = event.target as HTMLElement | null
-    let mode: CursorMode = 'default'
-    if (targetEl?.closest('[data-cursor-kind="deck"]')) {
-      mode = 'deck'
-    } else if (targetEl?.closest('[data-cursor-kind="action"], a, button')) {
-      mode = 'action'
-    }
-
-    const wasInactive = !targetPosRef.current.active
-    targetPosRef.current = { x: relX, y: relY, active: true }
-    if (wasInactive) {
-      ringPosRef.current = { x: relX, y: relY }
-    }
-
-    const dot = dotRef.current
-    const ring = ringRef.current
-    if (dot) {
-      dot.style.transform = `translate3d(${relX.toFixed(1)}px, ${relY.toFixed(1)}px, 0)`
-      dot.setAttribute('data-visible', 'true')
-      dot.setAttribute('data-mode', mode)
-    }
-    if (ring) {
-      if (wasInactive) {
-        ring.style.transform = `translate3d(${relX.toFixed(1)}px, ${relY.toFixed(1)}px, 0)`
+      if (event.pointerType === 'mouse') {
+        const now = performance.now()
+        const points = trailPointsRef.current
+        const last = points[points.length - 1]
+        if (!last || Math.hypot(relX - last.x, relY - last.y) >= 3) {
+          points.push({ x: relX, y: relY, t: now })
+          if (points.length > TRAIL_MAX_POINTS) {
+            points.shift()
+          }
+          startTrailLoop()
+        }
       }
-      ring.setAttribute('data-visible', 'true')
-      ring.setAttribute('data-mode', mode)
-    }
-
-    startRingLoop()
-  }
-
-  function handleSectionPointerLeave() {
-    targetPosRef.current.active = false
-    if (cursorRafRef.current !== null) {
-      window.cancelAnimationFrame(cursorRafRef.current)
-      cursorRafRef.current = null
-    }
-    const dot = dotRef.current
-    const ring = ringRef.current
-    if (dot) {
-      dot.setAttribute('data-visible', 'false')
-      dot.setAttribute('data-mode', 'default')
-    }
-    if (ring) {
-      ring.setAttribute('data-visible', 'false')
-      ring.setAttribute('data-mode', 'default')
     }
   }
 
@@ -215,10 +231,8 @@ export function HeroSection({
     <section
       ref={sectionRef}
       aria-labelledby="main-title"
-      data-cursor-ready={cursorReady ? 'true' : 'false'}
       onPointerMove={handleSectionPointerMove}
-      onPointerLeave={handleSectionPointerLeave}
-      className="hero-cursor-zone relative overflow-hidden"
+      className="relative overflow-hidden"
     >
       {/* Ambient architectural grid & drifting spotlight aura */}
       <div
@@ -230,25 +244,14 @@ export function HeroSection({
         className="hero-aura-orb pointer-events-none absolute -top-16 right-[10%] h-72 w-72 rounded-full bg-[var(--accent-primary)]/10 blur-3xl"
       />
 
-      {/* Hero-only Spotlight Lens Cursor */}
-      <div
-        ref={dotRef}
+      {/* Discreet pointer trail canvas */}
+      <canvas
+        ref={trailCanvasRef}
         aria-hidden="true"
-        data-visible="false"
-        data-mode="default"
-        className="hero-cursor-dot hidden md:block"
+        className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full md:block"
       />
-      <div
-        ref={ringRef}
-        aria-hidden="true"
-        data-visible="false"
-        data-mode="default"
-        className="hero-cursor-ring hidden md:flex"
-      >
-        <ArrowRight className="hero-cursor-arrow h-4 w-4" aria-hidden="true" />
-      </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+      <div className="relative z-20 mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           {/* Open Editorial Hero Column */}
           <div className="lg:col-span-7">
@@ -284,7 +287,6 @@ export function HeroSection({
             <div className="hero-beat-3 mt-9 grid max-w-lg grid-cols-1 gap-3.5 sm:grid-cols-2">
               <a
                 href="#projetos"
-                data-cursor-kind="action"
                 className="group flex min-h-[58px] items-center justify-between gap-3 rounded-xl border border-[var(--border-strong)]/20 bg-[var(--bg-surface)]/85 px-4 py-3 no-underline backdrop-blur-sm transition-all duration-200 hover:border-[var(--accent-primary)] motion-safe:hover:-translate-y-0.5"
               >
                 <div>
@@ -305,7 +307,6 @@ export function HeroSection({
 
               <Link
                 to="/contact"
-                data-cursor-kind="action"
                 className="group flex min-h-[58px] items-center justify-between gap-3 rounded-xl border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-4 py-3 text-[var(--accent-on-primary)] no-underline transition-all duration-200 hover:brightness-105 motion-safe:hover:-translate-y-0.5"
               >
                 <div>
@@ -392,11 +393,10 @@ export function HeroSection({
                   <div
                     key={project.id}
                     onClick={isFront ? shuffleNext : undefined}
-                    data-cursor-kind={isFront ? 'deck' : undefined}
                     aria-hidden={!isFront}
                     style={cardStyle}
                     className={`hero-deck-card absolute inset-0 ${
-                      isFront ? '' : 'pointer-events-none'
+                      isFront ? 'cursor-pointer' : 'pointer-events-none'
                     }`}
                   >
                     <div
@@ -460,7 +460,6 @@ export function HeroSection({
                 {allowsMotion ? (
                   <button
                     type="button"
-                    data-cursor-kind="action"
                     onClick={() => setIsPaused((prev) => !prev)}
                     aria-label={
                       isPaused
@@ -485,7 +484,6 @@ export function HeroSection({
 
                 <button
                   type="button"
-                  data-cursor-kind="action"
                   onClick={shuffleNext}
                   aria-label="Mostrar próximo projeto na pilha"
                   className="group inline-flex min-h-[44px] items-center gap-1 border-0 bg-transparent p-0 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] cursor-pointer"
@@ -499,7 +497,6 @@ export function HeroSection({
 
                 <button
                   type="button"
-                  data-cursor-kind="action"
                   onClick={() => onInspectProject(activeProject)}
                   className="editorial-link border-0 bg-transparent p-0 text-xs font-semibold text-[var(--accent-primary)] cursor-pointer"
                 >

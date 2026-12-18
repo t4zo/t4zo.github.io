@@ -32,8 +32,8 @@ export function ProjectCard({
         />
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-6">
-        <div>
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex flex-1 flex-col">
           <p className="m-0 font-mono-label text-xs text-[var(--text-muted)]">
             {project.indexLabel} · {project.context}
           </p>
@@ -45,8 +45,11 @@ export function ProjectCard({
           </p>
 
           {isCompact ? (
-            <div className="mt-4 space-y-2 border-t border-[var(--border-subtle)]/60 pt-3.5">
-              <ul role="list" className="m-0 space-y-1.5 p-0 list-none">
+            <>
+              <ul
+                role="list"
+                className="m-0 mt-4 space-y-1.5 border-t border-[var(--border-subtle)]/60 pt-3.5 p-0 list-none"
+              >
                 {project.highlights.slice(0, 2).map((item) => (
                   <li
                     key={item}
@@ -62,14 +65,14 @@ export function ProjectCard({
                   </li>
                 ))}
               </ul>
-              <p className="m-0 pt-1 font-mono-label text-[11px] text-[var(--text-muted)]">
+              <p className="m-0 mt-auto pt-4 font-mono-label text-[11px] text-[var(--text-muted)]">
                 {project.stack}
               </p>
-            </div>
+            </>
           ) : null}
         </div>
 
-        <div className="mt-5 flex items-center gap-5 border-t border-[var(--border-subtle)] pt-4">
+        <div className="mt-4 flex items-center gap-5 border-t border-[var(--border-subtle)] pt-4">
           <button
             type="button"
             onClick={() => onInspect(project)}
