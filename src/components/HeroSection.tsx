@@ -280,7 +280,7 @@ export function HeroSection({
             </h1>
 
             <p className="hero-beat-2 mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              Sou Tácio Campos, engenheiro de software desde 2016. Construo produtos digitais rápidos, acessíveis e fáceis de manter — do primeiro rascunho até a produção.
+              Sou Tácio Campos, engenheiro de software full-stack desde 2016. Atuo no front-end e no back-end com JavaScript e .NET, construindo produtos rápidos, acessíveis e fáceis de manter.
             </p>
 
             {/* Clean Asymmetric Editorial Action Row */}

@@ -35,7 +35,7 @@ export const PROJECTS: Project[] = [
       'Compatibilidade cross-browser e padrões internacionais de código',
       'Experiência direta para reduzir atrito na etapa de checkout',
     ],
-    stack: 'Open Banking · Arquitetura Front-end · UX Crítica',
+    stack: 'Open Banking · Front-end & Back-end · UX Crítica',
     bentoSpan: 'wide',
   },
   {

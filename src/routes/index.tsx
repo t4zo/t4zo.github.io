@@ -13,9 +13,9 @@ const ABOUT_CHAPTERS = [
   {
     index: '01',
     tag: 'Atuação',
-    title: 'Do rascunho até a produção',
+    title: 'Do back-end até a interface',
     description:
-      'Arquitetura front-end, componentes reutilizáveis e cuidado com os estados que ficam fora do protótipo — carregamento, teclado, foco e erros claros.',
+      'Desenvolvimento full-stack: APIs, regras de negócio e integrações no back-end caminhando junto com um front-end rápido, reutilizável e atento aos detalhes de uso.',
   },
   {
     index: '02',
@@ -29,7 +29,7 @@ const ABOUT_CHAPTERS = [
     tag: 'Ferramentas',
     title: 'Stack moderna, sem exagero',
     description:
-      'React, TypeScript, TanStack, Next.js, Tailwind CSS e Node.js — priorizando padrões web consolidados (WCAG 2.2) antes de adicionar complexidade.',
+      'JavaScript e TypeScript de ponta a ponta (React, TanStack, Next.js e Node.js) e .NET no back-end — priorizando padrões sólidos e acessibilidade (WCAG 2.2).',
   },
 ] as const
 
@@ -91,15 +91,15 @@ function HomePage() {
                 Sobre
               </h2>
               <p className="m-0 mt-1.5 font-mono-label text-xs text-[var(--text-muted)]">
-                Desde 2016 · Web &amp; Mobile
+                Desde 2016 · Full-Stack
               </p>
             </div>
 
             <div className="lg:col-span-9">
               <p className="m-0 font-display text-xl leading-[1.35] font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl lg:text-[1.75rem]">
-                Construo produtos para web e mobile há dez anos — tanto tirando ideias do zero quanto evoluindo fluxos críticos em produção.{' '}
+                Construo produtos para web e mobile há dez anos — tanto tirando ideias do zero quanto evoluindo sistemas críticos de ponta a ponta.{' '}
                 <span className="font-normal text-[var(--text-secondary)]">
-                  Meu foco é entregar interfaces rápidas, acessíveis e apoiadas em{' '}
+                  Atuo do back-end à interface, entregando experiências rápidas, acessíveis e apoiadas em{' '}
                 </span>
                 <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
                   código simples de manter.

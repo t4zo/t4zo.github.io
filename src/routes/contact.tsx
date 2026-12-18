@@ -9,7 +9,7 @@ export const Route = createFileRoute('/contact')({
       {
         name: 'description',
         content:
-          'Entre em contato com Tácio de Souza Campos para conversar sobre projetos, engenharia front-end ou oportunidades.',
+          'Entre em contato com Tácio de Souza Campos para conversar sobre projetos, engenharia full-stack (front-end, back-end, JavaScript/TypeScript e .NET) ou oportunidades.',
       },
     ],
   }),
@@ -30,7 +30,7 @@ const CONTACT_INFO = [
     index: '01',
     label: 'Como posso somar',
     value:
-      'Arquitetura front-end em React, TypeScript e TanStack, performance web e acessibilidade (WCAG 2.2).',
+      'Engenharia full-stack no front-end e back-end com JavaScript/TypeScript (React, TanStack, Node.js) e .NET.',
   },
   {
     index: '02',
