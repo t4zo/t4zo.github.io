@@ -260,7 +260,7 @@ export function HeroSection({
               tabIndex={-1}
               className="hero-beat-1 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem]"
             >
-              Transformo problemas complexos em interfaces que{' '}
+              Transformo problemas complexos em aplicações que{' '}
               <span className="relative inline-block font-serif-editorial font-normal italic text-[var(--accent-primary)]">
                 dão gosto de usar.
                 <svg

@@ -99,7 +99,7 @@ function HomePage() {
               <p className="m-0 font-display text-xl leading-[1.35] font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl lg:text-[1.75rem]">
                 Construo produtos para web e mobile há dez anos — tanto tirando ideias do zero quanto evoluindo fluxos críticos em produção.{' '}
                 <span className="font-normal text-[var(--text-secondary)]">
-                  Meu foco é entregar interfaces rápidas, acessíveis e apoiadas em{' '}
+                  Meu foco é entregar soluções rápidas, acessíveis e apoiadas em{' '}
                 </span>
                 <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
                   código simples de manter.
