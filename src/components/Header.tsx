@@ -95,7 +95,7 @@ export function Header() {
       <div
         ref={progressRef}
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 -bottom-px left-0 h-[2px] origin-left bg-[var(--accent-primary)]"
+        className="pointer-events-none absolute right-0 -bottom-px left-0 h-[1.5px] origin-left bg-[var(--accent-teal)]"
         style={{ transform: 'scaleX(0)' }}
       />
     </header>

@@ -35,6 +35,9 @@
   --accent-teal-light: #0F6B63;
   --accent-teal-dark: #4FD1C5;
 
+  --scroll-thumb-light: #A39D90;
+  --scroll-thumb-dark: #3D3B35;
+
   /* Fallback defaults (light) */
   --bg-canvas: var(--bg-canvas-light);
   --bg-surface: var(--bg-surface-light);
@@ -48,6 +51,7 @@
   --accent-on-primary: var(--accent-on-primary-light);
   --accent-soft: var(--accent-soft-light);
   --accent-teal: var(--accent-teal-light);
+  --scroll-thumb: var(--scroll-thumb-light);
 
   @media (prefers-color-scheme: dark) {
     --bg-canvas: var(--bg-canvas-dark);
@@ -62,6 +66,7 @@
     --accent-on-primary: var(--accent-on-primary-dark);
     --accent-soft: var(--accent-soft-dark);
     --accent-teal: var(--accent-teal-dark);
+    --scroll-thumb: var(--scroll-thumb-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -77,6 +82,7 @@
     --accent-on-primary: light-dark(var(--accent-on-primary-light), var(--accent-on-primary-dark));
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
     --accent-teal: light-dark(var(--accent-teal-light), var(--accent-teal-dark));
+    --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
   }
 
   --shadow-card: 0 1px 2px rgb(23 22 20 / 0.04);
@@ -94,32 +100,30 @@
   }
 }
 
-/* Thematic Scrollbar (WebKit/Chromium & Firefox) */
+/* Sleek 6px Architectural Scrollbar (Mineral Graphite -> Teal) */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
-  border-left: 1px solid var(--border-subtle);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  border-radius: 9999px;
-  border: 2px solid var(--bg-canvas);
-  background-color: color-mix(in srgb, var(--accent-primary) 55%, var(--text-muted));
+  border-radius: 2px;
+  background-color: var(--scroll-thumb);
 }
 
 ::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:active {
-  background-color: var(--accent-primary);
+  background-color: var(--accent-teal);
 }
 
 @supports (-moz-appearance: none) {
   :root {
     scrollbar-width: thin;
-    scrollbar-color: var(--accent-primary) var(--bg-canvas);
+    scrollbar-color: var(--accent-teal) transparent;
   }
 }
 
@@ -345,13 +349,85 @@ body {
   border-color: var(--accent-primary);
 }
 
+/* Hero-only Precision Crosshair Cursor & Architectural Reticle */
+@media (hover: hover) and (pointer: fine) {
+  .hero-cursor-zone {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v6M12 16v6M2 12h6M16 12h6' stroke='%23FF7E47' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%23FF7E47'/%3E%3C/svg%3E") 12 12, crosshair;
+  }
+
+  .hero-cursor-zone a,
+  .hero-cursor-zone button,
+  .hero-cursor-zone [data-deck-interactive="true"] {
+    cursor: pointer;
+  }
+}
+
+.hero-reticle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  margin-left: -16px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 70%, var(--text-primary));
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 180ms ease,
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.hero-reticle::before,
+.hero-reticle::after {
+  content: '';
+  position: absolute;
+  background-color: color-mix(in srgb, var(--accent-primary) 70%, transparent);
+}
+
+.hero-reticle::before {
+  top: 50%;
+  left: -4px;
+  right: -4px;
+  height: 1px;
+  opacity: 0.35;
+}
+
+.hero-reticle::after {
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  opacity: 0.35;
+}
+
+.hero-reticle[data-visible="true"] {
+  opacity: 1;
+}
+
+.hero-reticle[data-active="true"] {
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  margin-left: -24px;
+  background-color: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  border-color: var(--accent-primary);
+}
+
 /* Hero Ambient Stage, Choreography & 3D Deck */
 .hero-stage-bg {
   background-image:
     radial-gradient(
-      520px circle at var(--spot-x, 72%) var(--spot-y, 44%),
-      color-mix(in srgb, var(--accent-primary) 12%, transparent),
-      transparent 70%
+      540px circle at var(--spot-x, 72%) var(--spot-y, 44%),
+      color-mix(in srgb, var(--accent-primary) 14%, transparent),
+      transparent 68%
     ),
     linear-gradient(
       to right,
@@ -368,20 +444,25 @@ body {
 }
 
 .hero-deck-stage {
-  perspective: 1100px;
-  --fan: 1;
-}
-
-.hero-deck-stage:hover {
-  --fan: 1.35;
+  perspective: 1200px;
 }
 
 .hero-deck-card {
   will-change: transform, opacity;
   transition:
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 420ms ease,
-    box-shadow 320ms ease;
+    border-color 300ms ease,
+    box-shadow 360ms ease;
+}
+
+.hero-deck-sheen {
+  background: radial-gradient(
+    280px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgb(255 255 255 / 0.22),
+    transparent 65%
+  );
+  transition: opacity 260ms ease;
 }
 
 .hero-deck-progress {
@@ -420,13 +501,33 @@ body {
     }
   }
 
-  @keyframes hero-deck-float {
+  @keyframes hero-float-front {
     0%,
     100% {
-      transform: translateY(0px);
+      transform: translate3d(0, 3px, 0) rotate(0.4deg);
     }
     50% {
-      transform: translateY(-7px);
+      transform: translate3d(0, -14px, 14px) rotate(-0.9deg);
+    }
+  }
+
+  @keyframes hero-float-mid {
+    0%,
+    100% {
+      transform: translate3d(0, 0px, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(4px, -11px, 0) rotate(1.4deg);
+    }
+  }
+
+  @keyframes hero-float-back {
+    0%,
+    100% {
+      transform: translate3d(0, -9px, 0) rotate(-1.2deg);
+    }
+    50% {
+      transform: translate3d(-4px, 4px, 0) rotate(0.5deg);
     }
   }
 
@@ -465,11 +566,21 @@ body {
     animation: hero-aura-drift 11s ease-in-out infinite;
   }
 
-  .hero-deck-float {
-    animation: hero-deck-float 6s ease-in-out infinite;
+  .hero-float-front {
+    animation: hero-float-front 5.2s ease-in-out infinite;
   }
 
-  .hero-deck-stage:hover .hero-deck-float {
+  .hero-float-mid {
+    animation: hero-float-mid 6.3s ease-in-out infinite;
+  }
+
+  .hero-float-back {
+    animation: hero-float-back 7.1s ease-in-out infinite;
+  }
+
+  .hero-deck-stage:hover .hero-float-front,
+  .hero-deck-stage:hover .hero-float-mid,
+  .hero-deck-stage:hover .hero-float-back {
     animation-play-state: paused;
   }
 

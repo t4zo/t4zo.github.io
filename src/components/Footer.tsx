@@ -1,60 +1,48 @@
-import { Link } from '@tanstack/react-router'
-import { GitHubIcon } from './Icons'
+import { GitHubIcon, LinkedInIcon } from './Icons'
 
 export function Footer() {
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p className="m-0 text-sm text-[var(--text-muted)]">
-          © 2026 Tácio de Souza Campos
-        </p>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <span className="font-display text-sm font-semibold text-[var(--text-primary)]">
+            Tácio de Souza Campos
+          </span>
+          <span
+            aria-hidden="true"
+            className="text-xs text-[var(--border-strong)]/40"
+          >
+            /
+          </span>
+          <span className="font-mono-label text-xs text-[var(--text-muted)]">
+            2026 ©
+          </span>
+        </div>
 
         <ul
           role="list"
-          className="m-0 flex flex-wrap items-center gap-5 p-0 list-none"
+          className="m-0 flex items-center gap-1 p-0 list-none"
         >
-          <li>
-            <a
-              href="/#projetos"
-              className="inline-flex min-h-[44px] items-center text-sm text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--text-primary)]"
-            >
-              Projetos
-            </a>
-          </li>
-          <li>
-            <a
-              href="/#sobre"
-              className="inline-flex min-h-[44px] items-center text-sm text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--text-primary)]"
-            >
-              Sobre
-            </a>
-          </li>
-          <li>
-            <Link
-              to="/contact"
-              className="inline-flex min-h-[44px] items-center text-sm text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--text-primary)]"
-            >
-              Contato
-            </Link>
-          </li>
           <li>
             <a
               href="https://github.com/t4zo"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
+              aria-label="GitHub"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-alt)] hover:text-[var(--accent-primary)]"
             >
-              <GitHubIcon className="h-4 w-4" />
-              <span>GitHub ↗</span>
+              <GitHubIcon className="h-[18px] w-[18px]" />
             </a>
           </li>
           <li>
             <a
-              href="#main-title"
-              aria-label="Voltar ao topo da página"
-              className="inline-flex min-h-[44px] items-center text-sm text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text-primary)]"
+              href="https://www.linkedin.com/in/taciosc"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-surface-alt)] hover:text-[var(--accent-primary)]"
             >
-              Topo ↑
+              <LinkedInIcon className="h-[18px] w-[18px]" />
             </a>
           </li>
         </ul>
