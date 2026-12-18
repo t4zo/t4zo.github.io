@@ -38,6 +38,13 @@
   --scroll-thumb-light: #A39D90;
   --scroll-thumb-dark: #3D3B35;
 
+  --bg-section-projects-light: #F1EBDF;
+  --bg-section-projects-dark: #161512;
+  --bg-section-about-light: #E8E0D0;
+  --bg-section-about-dark: #1C1B17;
+  --bg-section-cta-light: #F7F3EA;
+  --bg-section-cta-dark: #131210;
+
   /* Fallback defaults (light) */
   --bg-canvas: var(--bg-canvas-light);
   --bg-surface: var(--bg-surface-light);
@@ -52,6 +59,9 @@
   --accent-soft: var(--accent-soft-light);
   --accent-teal: var(--accent-teal-light);
   --scroll-thumb: var(--scroll-thumb-light);
+  --bg-section-projects: var(--bg-section-projects-light);
+  --bg-section-about: var(--bg-section-about-light);
+  --bg-section-cta: var(--bg-section-cta-light);
 
   @supports (color: light-dark(white, black)) {
     --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
@@ -67,6 +77,9 @@
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
     --accent-teal: light-dark(var(--accent-teal-light), var(--accent-teal-dark));
     --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+    --bg-section-projects: light-dark(var(--bg-section-projects-light), var(--bg-section-projects-dark));
+    --bg-section-about: light-dark(var(--bg-section-about-light), var(--bg-section-about-dark));
+    --bg-section-cta: light-dark(var(--bg-section-cta-light), var(--bg-section-cta-dark));
   }
 
   --shadow-card: 0 1px 2px rgb(23 22 20 / 0.04);
@@ -92,6 +105,9 @@
       --accent-soft: var(--accent-soft-dark);
       --accent-teal: var(--accent-teal-dark);
       --scroll-thumb: var(--scroll-thumb-dark);
+      --bg-section-projects: var(--bg-section-projects-dark);
+      --bg-section-about: var(--bg-section-about-dark);
+      --bg-section-cta: var(--bg-section-cta-dark);
     }
   }
 
@@ -432,10 +448,10 @@ body {
   @keyframes hero-float-front {
     0%,
     100% {
-      transform: translate3d(0, 3px, 0) rotate(0.4deg);
+      transform: translate3d(0, 2px, 0) rotate(0.25deg);
     }
     50% {
-      transform: translate3d(0, -14px, 14px) rotate(-0.9deg);
+      transform: translate3d(0, -8px, 8px) rotate(-0.55deg);
     }
   }
 
@@ -445,17 +461,17 @@ body {
       transform: translate3d(0, 0px, 0) rotate(0deg);
     }
     50% {
-      transform: translate3d(4px, -11px, 0) rotate(1.4deg);
+      transform: translate3d(2.5px, -7px, 0) rotate(0.85deg);
     }
   }
 
   @keyframes hero-float-back {
     0%,
     100% {
-      transform: translate3d(0, -9px, 0) rotate(-1.2deg);
+      transform: translate3d(0, -5px, 0) rotate(-0.75deg);
     }
     50% {
-      transform: translate3d(-4px, 4px, 0) rotate(0.5deg);
+      transform: translate3d(-2.5px, 2.5px, 0) rotate(0.3deg);
     }
   }
 

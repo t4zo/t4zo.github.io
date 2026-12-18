@@ -205,8 +205,8 @@ export function HeroSection({
       window.cancelAnimationFrame(tiltRafRef.current)
     }
     tiltRafRef.current = window.requestAnimationFrame(() => {
-      stage.style.setProperty('--tilt-x', `${(normX * 11).toFixed(2)}deg`)
-      stage.style.setProperty('--tilt-y', `${(-normY * 9).toFixed(2)}deg`)
+      stage.style.setProperty('--tilt-x', `${(normX * 7).toFixed(2)}deg`)
+      stage.style.setProperty('--tilt-y', `${(-normY * 5.5).toFixed(2)}deg`)
       stage.style.setProperty('--sheen-x', `${sheenX}%`)
       stage.style.setProperty('--sheen-y', `${sheenY}%`)
     })
@@ -251,7 +251,7 @@ export function HeroSection({
         className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full md:block"
       />
 
-      <div className="relative z-20 mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+      <div className="relative z-20 mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-6 sm:pt-20 sm:pb-16 lg:pb-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
           {/* Open Editorial Hero Column */}
           <div className="lg:col-span-7">
@@ -313,7 +313,7 @@ export function HeroSection({
 
           {/* Interactive 3D Stacked Print Deck */}
           <div
-            className="hero-beat-4 lg:col-span-5"
+            className="hero-beat-4 pt-6 lg:col-span-5 lg:pt-0"
             onMouseEnter={() => {
               setIsInteracting(true)
               setIsDeckHovered(true)
@@ -344,7 +344,7 @@ export function HeroSection({
                     zIndex: 30,
                     opacity: 1,
                     transform: spreadOnHover
-                      ? 'rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translate3d(0, -6px, 34px) scale(1.04)'
+                      ? 'rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translate3d(0, -3px, 16px) scale(1.018)'
                       : 'rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) translate3d(0, 0, 0) rotate(0deg)',
                   }
                 } else if (offset === 1) {
@@ -353,8 +353,8 @@ export function HeroSection({
                     zIndex: 20,
                     opacity: spreadOnHover ? 0.96 : 0.92,
                     transform: spreadOnHover
-                      ? 'translate3d(38px, -24px, -24px) rotate(7.5deg)'
-                      : 'translate3d(12px, -10px, -30px) rotate(2.6deg)',
+                      ? 'translate3d(20px, -14px, -22px) rotate(4.2deg)'
+                      : 'translate3d(10px, -8px, -26px) rotate(2deg)',
                   }
                 } else if (offset === 2) {
                   floatClass = 'hero-float-back'
@@ -362,8 +362,8 @@ export function HeroSection({
                     zIndex: 10,
                     opacity: spreadOnHover ? 0.86 : 0.72,
                     transform: spreadOnHover
-                      ? 'translate3d(-36px, -32px, -48px) rotate(-7deg)'
-                      : 'translate3d(-10px, -18px, -60px) rotate(-2.2deg)',
+                      ? 'translate3d(-18px, -19px, -44px) rotate(-3.8deg)'
+                      : 'translate3d(-8px, -14px, -50px) rotate(-1.7deg)',
                   }
                 } else {
                   cardStyle = {
@@ -386,7 +386,7 @@ export function HeroSection({
                     <div
                       className={`${floatClass} relative h-full w-full overflow-hidden rounded-2xl border bg-[var(--bg-surface)] transition-[border-color,box-shadow] duration-300 ${
                         isFront && spreadOnHover
-                          ? 'border-[var(--accent-primary)]/60 shadow-[0_28px_60px_rgb(0_0_0/0.32)]'
+                          ? 'border-[var(--accent-primary)]/60 shadow-[0_20px_44px_rgb(0_0_0/0.24)]'
                           : 'border-[var(--border-strong)]/25 shadow-xl'
                       }`}
                     >
