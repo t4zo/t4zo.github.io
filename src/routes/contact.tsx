@@ -4,10 +4,8 @@ import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
-  Github,
   MapPin,
   Send,
-  Sparkles,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/contact')({
@@ -120,7 +118,7 @@ function ContactPage() {
     } catch {
       setStatus({
         type: 'error',
-        text: 'Hmm, o servidor piscou agora — tente de novo em instantes ou me chame direto pelo GitHub @t4zo.',
+        text: 'O servidor piscou agora — tente novamente em instantes ou me chame pelo GitHub @t4zo.',
       })
     } finally {
       setSubmitting(false)
@@ -130,93 +128,66 @@ function ContactPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
       <div className="mb-8">
-        <Link to="/" className="zine-btn-secondary">
+        <Link
+          to="/"
+          className="editorial-link gap-1.5 text-sm font-medium text-[var(--text-secondary)]"
+        >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Voltar ao portfólio</span>
+          <span>Voltar</span>
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left editorial column */}
-        <div className="space-y-6 lg:col-span-5">
-          <div className="zine-card p-6 sm:p-8">
-            <span className="font-mono-label text-xs font-medium uppercase tracking-widest text-[var(--accent-primary)]">
-              Caixa de entrada aberta
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        {/* Left open editorial column */}
+        <div className="lg:col-span-5">
+          <h1
+            id="main-title"
+            tabIndex={-1}
+            className="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl"
+          >
+            Vamos{' '}
+            <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
+              conversar?
             </span>
-            <h1
-              id="main-title"
-              tabIndex={-1}
-              className="mt-2 font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl"
-            >
-              Bora tirar uma ideia do papel?
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-              Seja pra discutir um projeto desafiador, uma oportunidade bacana ou só trocar figurinha sobre front-end, manda mensagem aí ao lado. Sem robô de atendimento — é comigo mesmo.
-            </p>
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
+            Pode mandar contexto do projeto, vaga ou dúvida técnica — respondo direto por e-mail.
+          </p>
 
-            <div className="mt-6 space-y-3 border-t border-[var(--border-subtle)] pt-6">
-              <div className="flex items-center gap-3 text-sm text-[var(--text-primary)]">
-                <MapPin
-                  className="h-4 w-4 shrink-0 text-[var(--accent-teal)]"
-                  aria-hidden="true"
-                />
-                <span>Juazeiro, Bahia — Brasil · Trabalho remoto</span>
-              </div>
-
-              <a
-                href="https://github.com/t4zo"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-3 text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent-primary)]"
-              >
-                <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>github.com/t4zo</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="zine-card bg-[var(--bg-surface-alt)] p-6">
-            <div className="flex items-center gap-2">
-              <Sparkles
-                className="h-4 w-4 text-[var(--accent-primary)]"
+          <div className="mt-8 space-y-2 border-t border-[var(--border-subtle)] pt-6">
+            <div className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)]">
+              <MapPin
+                className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
                 aria-hidden="true"
               />
-              <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                O que costuma render papo bom
-              </h2>
+              <span>Juazeiro, BA · Remoto</span>
             </div>
-            <ul
-              role="list"
-              className="m-0 mt-3 space-y-2 p-0 text-sm text-[var(--text-secondary)] list-none"
+
+            <a
+              href="https://github.com/t4zo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link text-sm font-semibold text-[var(--text-primary)]"
             >
-              <li>• Aplicações web em React / TanStack / TypeScript</li>
-              <li>• Auditoria de UX, acessibilidade (WCAG) e Core Web Vitals</li>
-              <li>• Produtos com impacto social ou educação</li>
-            </ul>
+              github.com/t4zo ↗
+            </a>
           </div>
         </div>
 
         {/* Right form column */}
         <div className="zine-card p-6 sm:p-8 lg:col-span-7">
-          <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">
-            Envie sua mensagem
-          </h2>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Todos os campos abaixo são obrigatórios.
-          </p>
-
           <form
             method="post"
             noValidate
             onSubmit={handleSubmit}
-            className="mt-6 space-y-5"
+            className="space-y-5"
           >
             <div>
               <label
                 htmlFor="contact-name"
                 className="block font-display text-sm font-bold text-[var(--text-primary)]"
               >
-                Seu nome
+                Nome
               </label>
               <input
                 ref={nameRef}
@@ -232,7 +203,7 @@ function ContactPage() {
                 }}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                placeholder="Ex.: Maria Silva"
+                placeholder="Seu nome"
                 className="mt-2 block min-h-[44px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
               />
               {errors.name ? (
@@ -251,7 +222,7 @@ function ContactPage() {
                 htmlFor="contact-email"
                 className="block font-display text-sm font-bold text-[var(--text-primary)]"
               >
-                Seu e-mail
+                E-mail
               </label>
               <input
                 ref={emailRef}
@@ -288,12 +259,6 @@ function ContactPage() {
               >
                 Mensagem
               </label>
-              <p
-                id="contact-message-hint"
-                className="mt-1 text-xs text-[var(--text-muted)]"
-              >
-                Conte um pouco sobre o contexto, prazo ou ideia.
-              </p>
               <textarea
                 ref={messageRef}
                 id="contact-message"
@@ -309,11 +274,9 @@ function ContactPage() {
                 }}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={
-                  errors.message
-                    ? 'contact-message-hint contact-message-error'
-                    : 'contact-message-hint'
+                  errors.message ? 'contact-message-error' : undefined
                 }
-                placeholder="Oi Tácio! Queria trocar uma ideia sobre..."
+                placeholder="Oi Tácio, queria conversar sobre..."
                 className="mt-2 block w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
               />
               {errors.message ? (
@@ -334,7 +297,7 @@ function ContactPage() {
                 className="zine-btn-primary w-full sm:w-auto disabled:opacity-60"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                <span>{submitting ? 'Enviando mensagem...' : 'Enviar mensagem'}</span>
+                <span>{submitting ? 'Enviando...' : 'Enviar mensagem'}</span>
               </button>
             </div>
 

@@ -90,8 +90,8 @@
     --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
   }
 
-  --shadow-card: 0 1px 2px rgb(23 22 20 / 0.06), 4px 4px 0 var(--border-subtle);
-  --shadow-card-hover: 0 8px 24px rgb(23 22 20 / 0.08), 6px 6px 0 var(--accent-primary);
+  --shadow-card: 0 1px 2px rgb(23 22 20 / 0.04);
+  --shadow-card-hover: 0 14px 32px rgb(23 22 20 / 0.09);
 
   color-scheme: light dark;
   accent-color: var(--accent-primary);
@@ -204,34 +204,85 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Paper grain texture overlay */
+/* Subtle tactile paper grain */
 .paper-grain {
   position: fixed;
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
-/* Tactile Zine Surfaces */
+/* Surfaces & Links */
 .zine-card {
   background-color: var(--bg-surface);
-  border: 1.5px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: 1.25rem;
   box-shadow: var(--shadow-card);
-  transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 200ms ease, box-shadow 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.zine-card-interactive:hover {
+.project-surface:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-card-hover);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .zine-card-interactive:hover {
-    transform: translateY(-3px);
+  .project-surface:hover {
+    transform: translateY(-2px);
   }
+}
+
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--border-strong);
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.editorial-link:hover {
+  color: var(--accent-primary);
+  text-decoration-color: var(--accent-primary);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1.5px;
+  background-color: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--text-primary);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .zine-btn-primary {
@@ -240,9 +291,9 @@ body {
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.625rem 1.25rem;
+  padding: 0.625rem 1.375rem;
   border-radius: 9999px;
-  border: 1.5px solid var(--accent-primary);
+  border: 1px solid var(--accent-primary);
   background-color: var(--accent-primary);
   color: var(--accent-on-primary);
   font-family: var(--font-display);
@@ -270,9 +321,9 @@ body {
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.625rem 1.25rem;
+  padding: 0.625rem 1.375rem;
   border-radius: 9999px;
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   background-color: var(--bg-surface);
   color: var(--text-primary);
   font-family: var(--font-display);
@@ -289,14 +340,76 @@ body {
   border-color: var(--accent-primary);
 }
 
+/* Hero Entrance Choreography & Interactive 3D Deck */
+.hero-deck-stage {
+  perspective: 1100px;
+  --fan: 1;
+}
+
+.hero-deck-stage:hover {
+  --fan: 1.35;
+}
+
+.hero-deck-card {
+  will-change: transform, opacity;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease,
+    box-shadow 320ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-draw-line {
+    from {
+      stroke-dashoffset: 240;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .hero-beat-1 {
+    animation: hero-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
+  }
+
+  .hero-beat-2 {
+    animation: hero-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+  }
+
+  .hero-beat-3 {
+    animation: hero-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+  }
+
+  .hero-beat-4 {
+    animation: hero-fade-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+  }
+
+  .hero-ink-underline path {
+    stroke-dasharray: 240;
+    stroke-dashoffset: 240;
+    animation: hero-draw-line 800ms cubic-bezier(0.22, 1, 0.36, 1) 380ms forwards;
+  }
+}
+
 /* Native Dialog Top-Layer Transitions & Scroll Containment */
 dialog.project-dialog {
   margin: auto;
-  max-width: min(52rem, calc(100vw - 2rem));
+  max-width: min(50rem, calc(100vw - 2rem));
   max-height: min(88dvh, 54rem);
   width: 100%;
   padding: 0;
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: 1.5rem;
   background-color: var(--bg-surface);
   color: var(--text-primary);
@@ -363,7 +476,7 @@ dialog.project-dialog[open]:where(:not([data-closing])) {
     @keyframes zine-card-enter {
       from {
         opacity: 0.35;
-        transform: translateY(18px) scale(0.985);
+        transform: translateY(16px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -374,7 +487,7 @@ dialog.project-dialog[open]:where(:not([data-closing])) {
     .reveal-card {
       animation: zine-card-enter auto linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 28%;
+      animation-range: entry 0% entry 24%;
     }
   }
 }

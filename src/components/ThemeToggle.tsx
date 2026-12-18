@@ -91,18 +91,12 @@ export function ThemeToggle() {
       type="button"
       onClick={handleToggle}
       aria-label={label}
-      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-alt)] cursor-pointer"
+      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-transparent text-[var(--text-secondary)] transition-colors hover:border-[var(--border-subtle)] hover:bg-[var(--bg-surface-alt)] hover:text-[var(--text-primary)] cursor-pointer"
     >
       {mounted && resolvedScheme === 'dark' ? (
-        <>
-          <Sun className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-          <span className="hidden sm:inline font-mono-label text-xs">Claro</span>
-        </>
+        <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
       ) : (
-        <>
-          <Moon className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-          <span className="hidden sm:inline font-mono-label text-xs">Escuro</span>
-        </>
+        <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
       )}
     </button>
   )

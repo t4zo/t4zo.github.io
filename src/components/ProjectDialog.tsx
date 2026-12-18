@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import { ArrowUpRight, CheckCircle2, X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 import type { Project } from '../data/projects'
 
 type ProjectDialogProps = {
@@ -136,14 +136,9 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
       {project ? (
         <div>
           <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-6 py-4 backdrop-blur-sm">
-            <div className="flex items-center gap-2.5">
-              <span className="font-mono-label text-xs font-medium text-[var(--accent-primary)]">
-                {project.indexLabel}
-              </span>
-              <span className="font-mono-label text-xs text-[var(--text-secondary)]">
-                {project.badge}
-              </span>
-            </div>
+            <span className="font-mono-label text-xs text-[var(--text-muted)]">
+              {project.indexLabel} · {project.context}
+            </span>
 
             <button
               type="button"
@@ -166,67 +161,46 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
               {project.title}
             </h1>
 
-            <p className="mt-2 text-base font-semibold text-[var(--accent-primary)]">
-              {project.tagline}
+            <p className="mt-2 text-base font-medium text-[var(--text-primary)]">
+              {project.summary}
             </p>
 
-            <div
-              className={`mt-6 overflow-hidden rounded-xl border border-[var(--border-subtle)] ${
-                project.imageFit === 'contain'
-                  ? 'flex items-center justify-center bg-[#F4F0E8] p-8'
-                  : 'bg-[var(--bg-surface-alt)]'
-              }`}
-            >
+            <div className="mt-6 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)]">
               <img
                 src={project.image}
                 alt={project.alt}
                 width={project.width}
                 height={project.height}
-                className={
-                  project.imageFit === 'contain'
-                    ? 'max-h-56 w-auto object-contain'
-                    : 'max-h-80 w-full object-cover object-top'
-                }
+                className="max-h-80 w-full object-cover object-top"
               />
             </div>
 
             <p className="mt-6 text-base leading-relaxed text-[var(--text-secondary)]">
-              {project.summary}
+              {project.details}
             </p>
 
-            <h2 className="mt-6 font-display text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]">
-              Destaques do projeto
-            </h2>
-            <ul role="list" className="m-0 mt-3 space-y-2.5 p-0 list-none">
+            <ul role="list" className="m-0 mt-5 space-y-2 p-0 list-none">
               {project.highlights.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]"
                 >
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal)]"
+                  <span
                     aria-hidden="true"
-                  />
+                    className="font-mono-label text-[var(--accent-primary)]"
+                  >
+                    —
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
 
-            <ul
-              role="list"
-              className="m-0 mt-6 flex flex-wrap gap-2 p-0 list-none"
-            >
-              {project.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-3 py-1 font-mono-label text-xs text-[var(--text-secondary)]"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-6 border-t border-[var(--border-subtle)] pt-4 font-mono-label text-xs text-[var(--text-muted)]">
+              {project.stack}
+            </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-subtle)] pt-5">
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-4">
               <button
                 type="button"
                 onClick={() => {
@@ -243,7 +217,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
                 rel="noopener noreferrer"
                 className="zine-btn-primary"
               >
-                <span>Abrir projeto ao vivo</span>
+                <span>Visitar projeto</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

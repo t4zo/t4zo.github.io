@@ -1,5 +1,4 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight } from 'lucide-react'
 import { ThemeToggle } from './ThemeToggle'
 
 export function Header() {
@@ -9,65 +8,51 @@ export function Header() {
         Pular para o conteúdo principal
       </a>
 
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           to="/"
-          className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full pr-2 text-[var(--text-primary)] no-underline"
+          className="inline-flex min-h-[44px] shrink-0 items-baseline gap-1.5 text-[var(--text-primary)] no-underline"
         >
-          <span className="inline-flex h-9 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--accent-primary)] px-3 font-mono-label text-xs font-medium tracking-tight text-[var(--accent-on-primary)] transition-transform group-hover:-rotate-3">
-            t4zo
-          </span>
-          <span className="font-display text-base font-bold tracking-tight sm:text-lg">
+          <span className="whitespace-nowrap font-display text-base font-bold tracking-tight sm:text-lg">
             Tácio Campos
+          </span>
+          <span className="hidden font-mono-label text-xs text-[var(--accent-primary)] sm:inline">
+            /t4zo
           </span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-3 sm:gap-6">
           <nav aria-label="Principal">
-            <ul role="list" className="m-0 flex flex-wrap items-center gap-1 p-0 list-none">
+            <ul
+              role="list"
+              className="m-0 flex items-center gap-3.5 p-0 list-none sm:gap-7"
+            >
               <li>
-                <a
-                  href="/#projetos"
-                  className="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-medium text-[var(--text-secondary)] no-underline transition-colors hover:bg-[var(--bg-surface-alt)] hover:text-[var(--text-primary)]"
-                >
+                <a href="/#projetos" className="nav-link">
                   Projetos
                 </a>
               </li>
-              <li>
-                <a
-                  href="/#sobre"
-                  className="hidden sm:inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-medium text-[var(--text-secondary)] no-underline transition-colors hover:bg-[var(--bg-surface-alt)] hover:text-[var(--text-primary)]"
-                >
-                  Bastidores
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#laboratorio"
-                  className="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-medium text-[var(--text-secondary)] no-underline transition-colors hover:bg-[var(--bg-surface-alt)] hover:text-[var(--text-primary)]"
-                >
-                  Laboratório
+              <li className="hidden sm:block">
+                <a href="/#sobre" className="nav-link">
+                  Sobre
                 </a>
               </li>
               <li>
                 <Link
                   to="/contact"
-                  activeProps={{
-                    'aria-current': 'page',
-                    className:
-                      'inline-flex min-h-[44px] items-center gap-1 rounded-full bg-[var(--accent-soft)] px-3.5 text-sm font-bold text-[var(--accent-primary)] no-underline',
-                  }}
-                  inactiveProps={{
-                    className:
-                      'inline-flex min-h-[44px] items-center gap-1 rounded-full px-3.5 text-sm font-semibold text-[var(--text-primary)] no-underline transition-colors hover:bg-[var(--bg-surface-alt)]',
-                  }}
+                  className="nav-link"
+                  activeProps={{ 'aria-current': 'page' }}
                 >
-                  <span>Contato</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  Contato
                 </Link>
               </li>
             </ul>
           </nav>
+
+          <span
+            className="h-4 w-px bg-[var(--border-subtle)]"
+            aria-hidden="true"
+          />
 
           <ThemeToggle />
         </div>

@@ -1,26 +1,18 @@
-export type ProjectCategory =
-  | 'Cidadania & Gestão'
-  | 'Educação'
-  | 'Experimentos Web'
-
 export type Project = {
   id: string
   indexLabel: string
   title: string
-  badge: string
-  category: 'Fintech' | 'Impacto Social' | 'HealthTech' | ProjectCategory
+  context: string
   image: string
   width: number
   height: number
-  imageFit: 'cover' | 'contain'
   alt: string
   link: string
-  tagline: string
   summary: string
+  details: string
   highlights: string[]
-  tags: string[]
-  featured: boolean
-  bentoSpan?: 'wide' | 'compact'
+  stack: string
+  bentoSpan: 'wide' | 'compact'
 }
 
 export const PROJECTS: Project[] = [
@@ -28,224 +20,88 @@ export const PROJECTS: Project[] = [
     id: 'trustly',
     indexLabel: '01',
     title: 'Trustly',
-    badge: 'Fintech · EUA & Europa',
-    category: 'Fintech',
+    context: 'Fintech · EUA & Europa',
     image: '/assets/images/trustly.png',
     width: 1838,
     height: 1191,
-    imageFit: 'cover',
     alt: 'Interface web da Trustly apresentando solução de pagamentos bancários diretos para consumidores e lojistas',
     link: 'https://www.trustly.com',
-    tagline:
-      'Pagamentos conta-a-conta sem fricção de cartão nos mercados americano e europeu.',
     summary:
-      'Atuação em fluxos de Open Banking e transações simplificadas em escala internacional, onde cada milissegundo de latência, estado de erro e detalhe de acessibilidade impacta conversão e confiança.',
+      'Pagamentos bancários conta-a-conta, sem cartão, para consumidores e lojistas nos EUA e na Europa.',
+    details:
+      'Atuação em fluxos de Open Banking em escala internacional, onde latência baixa, estados de erro claros e acessibilidade afetam diretamente a confiança na hora de pagar.',
     highlights: [
-      'Fluxos críticos de pagamento com alta exigência de confiabilidade e UX clara',
-      'Padrões internacionais de qualidade de código e compatibilidade cross-browser',
-      'Interface pensada para transmitir segurança sem burocracia visual',
+      'Fluxos críticos de pagamento com foco em confiabilidade e clareza',
+      'Compatibilidade cross-browser e padrões internacionais de código',
+      'Experiência direta para reduzir atrito na etapa de checkout',
     ],
-    tags: ['Fintech', 'Open Banking', 'Frontend Architecture', 'UX Crítica'],
-    featured: true,
+    stack: 'Open Banking · Arquitetura Front-end · UX Crítica',
     bentoSpan: 'wide',
   },
   {
     id: 'saca',
     indexLabel: '02',
     title: 'SACA',
-    badge: 'Impacto Social · Mobile',
-    category: 'Impacto Social',
+    context: 'Tecnologia Assistiva · Mobile',
     image: '/assets/images/saca.jpg',
     width: 640,
     height: 426,
-    imageFit: 'cover',
     alt: 'Telas do aplicativo móvel SACA com cartões visuais ilustrados para apoio à comunicação infantil',
     link: 'https://play.google.com/store/apps/details?id=xyz.saca',
-    tagline:
-      'Tecnologia assistiva no bolso para apoiar crianças com dificuldades de comunicação.',
     summary:
-      'Aplicativo móvel de Comunicação Alternativa e Ampliada (CAA) criado para dar autonomia a crianças no dia a dia — com cartões visuais diretos, resposta imediata ao toque e zero poluição cognitiva.',
+      'Aplicativo móvel de comunicação alternativa criado para dar autonomia a crianças no dia a dia.',
+    details:
+      'Construído com cartões visuais diretos, resposta imediata ao toque e leitura limpa para facilitar a rotina entre crianças, famílias e educadores.',
     highlights: [
-      'Foco real em inclusão social, acessibilidade cognitiva e alvos de toque generosos',
-      'Fluxo intuitivo para uso conjunto entre crianças, famílias e educadores',
-      'Publicado na Google Play Store',
+      'Alvos de toque generosos e baixa carga cognitiva',
+      'Fluxo simples pensado para uso conjunto em casa ou na escola',
+      'Disponível na Google Play Store',
     ],
-    tags: ['Mobile', 'Acessibilidade', 'Inclusão Social', 'UX Assistiva'],
-    featured: true,
+    stack: 'Mobile · Acessibilidade · Inclusão Social',
     bentoSpan: 'compact',
   },
   {
     id: 'artmed360',
     indexLabel: '03',
     title: 'Artmed 360',
-    badge: 'HealthTech · E-Commerce',
-    category: 'HealthTech',
+    context: 'HealthTech · E-Commerce',
     image: '/assets/images/artmed360.png',
     width: 731,
     height: 454,
-    imageFit: 'cover',
     alt: 'Página da plataforma Artmed 360 exibindo catálogo de programas de atualização e cursos na área da saúde',
     link: 'https://www.artmed360.com.br',
-    tagline:
-      'E-commerce e ecossistema digital de educação continuada para profissionais da saúde.',
     summary:
-      'Desenvolvimento de vitrine, descoberta de catálogo e jornada de compra para conteúdos científicos e cursos médicos — equilibrando densidade de informação com leitura leve e performance.',
+      'E-commerce e plataforma de educação continuada para médicos e profissionais da saúde.',
+    details:
+      'Desenvolvimento de vitrine, descoberta de catálogo e jornada de compra para programas de atualização científica — equilibrando volume de conteúdo com navegação rápida.',
     highlights: [
-      'Catálogo rico com foco em descoberta rápida e SEO',
-      'Jornada responsiva pensada para médicos e estudantes em movimento',
-      'Componentização consistente para múltiplas linhas de produto',
+      'Catálogo estruturado para busca rápida e bom desempenho em SEO',
+      'Jornada responsiva pensada para leitura em movimento',
+      'Componentes reutilizáveis entre múltiplas linhas de produto',
     ],
-    tags: ['E-Commerce', 'HealthTech', 'React', 'Performance Web'],
-    featured: true,
+    stack: 'React · E-Commerce · Performance Web',
     bentoSpan: 'compact',
   },
   {
     id: 'saed',
     indexLabel: '04',
     title: 'SAED',
-    badge: 'EdTech · Avaliação',
-    category: 'Educação',
+    context: 'EdTech · Avaliação Escolar',
     image: '/assets/images/saed.jpg',
     width: 640,
     height: 426,
-    imageFit: 'cover',
     alt: 'Interface do sistema SAED para realização de simulados escolares e acompanhamento de desempenho',
     link: 'https://saed.taciosc.com',
-    tagline:
-      'Simulados e diagnóstico de desempenho escolar construídos junto com quem dá aula.',
     summary:
-      'Sistema de Avaliação Educacional onde professores elaboram questões próprias e acompanham indicadores reais de aprendizagem através da resolução dos alunos.',
+      'Plataforma de simulados onde professores criam questões próprias e acompanham a evolução da turma.',
+    details:
+      'Sistema de avaliação educacional focado em reduzir distrações durante a resolução das provas e dar visibilidade prática dos resultados para docentes.',
     highlights: [
-      'Ambiente de prova limpo e focado para reduzir distração durante simulados',
-      'Ferramentas práticas para criação de questões por docentes',
-      'Visão clara de evolução pedagógica',
+      'Ambiente de simulado limpo para concentração dos alunos',
+      'Ferramentas diretas para cadastro de questões por professores',
+      'Leitura clara de desempenho escolar',
     ],
-    tags: ['EdTech', 'Web App', 'Educação', 'Design de Produto'],
-    featured: true,
+    stack: 'EdTech · Aplicação Web · Design de Produto',
     bentoSpan: 'wide',
   },
-  {
-    id: 'egesplan',
-    indexLabel: '05',
-    title: 'Egesplan',
-    badge: 'GovTech · Gestão Municipal',
-    category: 'Cidadania & Gestão',
-    image: '/assets/images/egesplan.png',
-    width: 664,
-    height: 189,
-    imageFit: 'contain',
-    alt: 'Identidade visual da plataforma Egesplan de gestão estratégica e coordenação de dados municipais',
-    link: 'https://egesplan.vercel.app',
-    tagline:
-      'Sistema web para gestão estratégica e coordenação integrada de dados de prefeituras.',
-    summary:
-      'Plataforma pensada para tirar planilhas soltas do caminho e dar visibilidade operacional a secretarias e equipes de planejamento municipal.',
-    highlights: [
-      'Organização de metas e fluxos administrativos municipais',
-      'Interface direta para uso diário de gestores públicos',
-    ],
-    tags: ['GovTech', 'Gestão Pública', 'Dashboard'],
-    featured: false,
-  },
-  {
-    id: 'pgp',
-    indexLabel: '06',
-    title: 'PGP Juazeiro',
-    badge: 'Cidadania · 2020',
-    category: 'Cidadania & Gestão',
-    image: '/assets/images/pgp.png',
-    width: 1091,
-    height: 635,
-    imageFit: 'cover',
-    alt: 'Portal do Programa de Governo Participativo de Juazeiro com áreas para envio de propostas cidadãs',
-    link: 'https://pgpjuazeiroba.netlify.app',
-    tagline:
-      'Portal do Programa de Governo Participativo para coleta de propostas em Juazeiro-BA.',
-    summary:
-      'Aplicação desenvolvida em 2020 para ouvir demandas reais dos bairros e comunidades de Juazeiro durante o processo de construção participativa de propostas.',
-    highlights: [
-      'Formulário participativo acessível em dispositivos móveis simples',
-      'Forte apelo regional com identidade visual acolhedora',
-    ],
-    tags: ['Cidadania', 'Portal Web', 'Juazeiro-BA'],
-    featured: false,
-  },
-  {
-    id: 'osfederas',
-    indexLabel: '07',
-    title: 'Os Federa',
-    badge: 'Educação · Hub Pessoal',
-    category: 'Educação',
-    image: '/assets/images/osfederas.png',
-    width: 1252,
-    height: 626,
-    imageFit: 'cover',
-    alt: 'Tela inicial do site Os Federa destacando materiais didáticos e apresentação de professor',
-    link: 'https://osfedera.netlify.app',
-    tagline:
-      'Renovação completa de site pessoal e hub de conteúdos para professor.',
-    summary:
-      'Projeto sob medida para modernizar a presença digital de um educador, organizando materiais, avisos e identidade visual de forma leve e rápida.',
-    highlights: [
-      'Leitura fluida em celular para alunos em trânsito',
-      'Estrutura objetiva sem excesso de menus',
-    ],
-    tags: ['Educação', 'UI Design', 'Web Performance'],
-    featured: false,
-  },
-  {
-    id: 'covid19',
-    indexLabel: '08',
-    title: 'COVID-19 Tracker',
-    badge: 'Dados · Monitoramento',
-    category: 'Experimentos Web',
-    image: '/assets/images/covid19.jpg',
-    width: 640,
-    height: 426,
-    imageFit: 'cover',
-    alt: 'Painel de monitoramento global da COVID-19 com indicadores por país e gráficos comparativos',
-    link: 'https://covid19-tracker-azure.vercel.app',
-    tagline:
-      'Painel interativo para rastreamento global e por país de indicadores epidemiológicos.',
-    summary:
-      'Experimento de visualização de dados em tempo real consumindo APIs públicas para transformar números brutos em leitura clara por região.',
-    highlights: [
-      'Filtragem rápida por país com atualização de métricas',
-      'Visualização objetiva em momentos de alta demanda por informação',
-    ],
-    tags: ['Data Viz', 'APIs Públicas', 'React'],
-    featured: false,
-  },
-  {
-    id: 'netflix',
-    indexLabel: '09',
-    title: 'Netflix UI Lab',
-    badge: 'Lab · Streaming UI',
-    category: 'Experimentos Web',
-    image: '/assets/images/netflix.jpg',
-    width: 640,
-    height: 426,
-    imageFit: 'cover',
-    alt: 'Interface do experimento Netflix UI Lab exibindo vitrine de filmes e séries em tema escuro',
-    link: 'https://netflix-blush.vercel.app',
-    tagline:
-      'Experimento front-end com criação de contas e catálogo dinâmico de séries e filmes.',
-    summary:
-      'Projeto de laboratório explorando autenticação, atualização periódica de catálogo e carrosséis responsivos inspirados em plataformas de streaming.',
-    highlights: [
-      'Exploração prática de fluxos de cadastro e vitrines horizontais',
-      'Base importante de aprendizado que deu origem ao portfólio anterior',
-    ],
-    tags: ['Lab', 'Streaming UI', 'Autenticação'],
-    featured: false,
-  },
-]
-
-export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured)
-export const LAB_PROJECTS = PROJECTS.filter((p) => !p.featured)
-export const LAB_CATEGORIES: ReadonlyArray<'Todos' | ProjectCategory> = [
-  'Todos',
-  'Cidadania & Gestão',
-  'Educação',
-  'Experimentos Web',
 ]
