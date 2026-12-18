@@ -19,7 +19,7 @@ export function ProjectCard({
     <article
       className={`group zine-card project-surface reveal-card flex flex-col overflow-hidden ${spanClass}`}
     >
-      <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)]">
+      <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] lg:aspect-auto lg:h-72">
         <img
           src={project.image}
           alt={project.alt}
@@ -32,7 +32,7 @@ export function ProjectCard({
         />
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+      <div className="flex flex-1 flex-col justify-between p-6">
         <div>
           <p className="m-0 font-mono-label text-xs text-[var(--text-muted)]">
             {project.indexLabel} · {project.context}

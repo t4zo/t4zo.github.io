@@ -35,11 +35,6 @@
   --accent-teal-light: #0F6B63;
   --accent-teal-dark: #4FD1C5;
 
-  --scrollbar-track-light: #EFE9DC;
-  --scrollbar-track-dark: #1B1A17;
-  --scrollbar-thumb-light: #787268;
-  --scrollbar-thumb-dark: #7A7469;
-
   /* Fallback defaults (light) */
   --bg-canvas: var(--bg-canvas-light);
   --bg-surface: var(--bg-surface-light);
@@ -53,8 +48,6 @@
   --accent-on-primary: var(--accent-on-primary-light);
   --accent-soft: var(--accent-soft-light);
   --accent-teal: var(--accent-teal-light);
-  --scrollbar-track: var(--scrollbar-track-light);
-  --scrollbar-thumb: var(--scrollbar-thumb-light);
 
   @media (prefers-color-scheme: dark) {
     --bg-canvas: var(--bg-canvas-dark);
@@ -69,8 +62,6 @@
     --accent-on-primary: var(--accent-on-primary-dark);
     --accent-soft: var(--accent-soft-dark);
     --accent-teal: var(--accent-teal-dark);
-    --scrollbar-track: var(--scrollbar-track-dark);
-    --scrollbar-thumb: var(--scrollbar-thumb-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -86,8 +77,6 @@
     --accent-on-primary: light-dark(var(--accent-on-primary-light), var(--accent-on-primary-dark));
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
     --accent-teal: light-dark(var(--accent-teal-light), var(--accent-teal-dark));
-    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
-    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
   }
 
   --shadow-card: 0 1px 2px rgb(23 22 20 / 0.04);
@@ -95,7 +84,6 @@
 
   color-scheme: light dark;
   accent-color: var(--accent-primary);
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
@@ -106,16 +94,32 @@
   }
 }
 
-@supports not (scrollbar-color: auto) {
-  ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--scrollbar-thumb);
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--scrollbar-track);
+/* Thematic Scrollbar (WebKit/Chromium & Firefox) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+  border-left: 1px solid var(--border-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid var(--bg-canvas);
+  background-color: color-mix(in srgb, var(--accent-primary) 55%, var(--text-muted));
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--accent-primary);
+}
+
+@supports (-moz-appearance: none) {
+  :root {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-primary) var(--bg-canvas);
   }
 }
 
@@ -254,7 +258,8 @@ body {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  height: 44px;
+  line-height: 1;
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--text-secondary);
@@ -267,7 +272,7 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 8px;
+  bottom: 9px;
   height: 1.5px;
   background-color: var(--accent-primary);
   transform: scaleX(0);
@@ -340,7 +345,28 @@ body {
   border-color: var(--accent-primary);
 }
 
-/* Hero Entrance Choreography & Interactive 3D Deck */
+/* Hero Ambient Stage, Choreography & 3D Deck */
+.hero-stage-bg {
+  background-image:
+    radial-gradient(
+      520px circle at var(--spot-x, 72%) var(--spot-y, 44%),
+      color-mix(in srgb, var(--accent-primary) 12%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border-subtle) 42%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border-subtle) 42%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 85% at 55% 45%, black 35%, transparent 100%);
+}
+
 .hero-deck-stage {
   perspective: 1100px;
   --fan: 1;
@@ -358,11 +384,16 @@ body {
     box-shadow 320ms ease;
 }
 
+.hero-deck-progress {
+  width: 100%;
+  transform-origin: left center;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @keyframes hero-fade-up {
     from {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(20px);
     }
     to {
       opacity: 1;
@@ -372,10 +403,39 @@ body {
 
   @keyframes hero-draw-line {
     from {
-      stroke-dashoffset: 240;
+      stroke-dashoffset: 320;
     }
     to {
       stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes hero-aura-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-18px, 14px, 0) scale(1.06);
+    }
+  }
+
+  @keyframes hero-deck-float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  @keyframes hero-deck-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 
@@ -396,17 +456,33 @@ body {
   }
 
   .hero-ink-underline path {
-    stroke-dasharray: 240;
-    stroke-dashoffset: 240;
-    animation: hero-draw-line 800ms cubic-bezier(0.22, 1, 0.36, 1) 380ms forwards;
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    animation: hero-draw-line 850ms cubic-bezier(0.22, 1, 0.36, 1) 380ms forwards;
+  }
+
+  .hero-aura-orb {
+    animation: hero-aura-drift 11s ease-in-out infinite;
+  }
+
+  .hero-deck-float {
+    animation: hero-deck-float 6s ease-in-out infinite;
+  }
+
+  .hero-deck-stage:hover .hero-deck-float {
+    animation-play-state: paused;
+  }
+
+  .hero-deck-progress-active {
+    animation: hero-deck-progress 4200ms linear forwards;
   }
 }
 
-/* Native Dialog Top-Layer Transitions & Scroll Containment */
+/* Native Dialog: flicker-free fade/scale without allow-discrete unmount race */
 dialog.project-dialog {
   margin: auto;
   max-width: min(50rem, calc(100vw - 2rem));
-  max-height: min(88dvh, 54rem);
+  max-height: 90dvh;
   width: 100%;
   padding: 0;
   border: 1px solid var(--border-strong);
@@ -414,17 +490,14 @@ dialog.project-dialog {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   box-shadow: 0 25px 60px rgb(0 0 0 / 0.35);
-  overflow-y: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
 
   opacity: 0;
-  transition-property: opacity, transform, display, overlay;
-  transition-duration: 240ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  transition-behavior: allow-discrete;
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 
   @media (prefers-reduced-motion: no-preference) {
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(8px) scale(0.985);
   }
 }
 
@@ -433,10 +506,7 @@ dialog.project-dialog::backdrop {
   backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
-  transition-property: background-color, display, overlay;
-  transition-duration: 240ms;
-  transition-timing-function: ease-out;
-  transition-behavior: allow-discrete;
+  transition: background-color 180ms ease-out;
 }
 
 dialog.project-dialog[open]:where(:not([data-closing])) {
@@ -450,7 +520,7 @@ dialog.project-dialog[open]:where(:not([data-closing])) {
     transform: translateY(0) scale(1);
 
     @starting-style {
-      transform: translateY(12px) scale(0.97);
+      transform: translateY(8px) scale(0.985);
     }
   }
 
@@ -463,10 +533,22 @@ dialog.project-dialog[open]:where(:not([data-closing])) {
   }
 }
 
+dialog.project-dialog[data-closing] {
+  opacity: 0;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(8px) scale(0.985);
+  }
+
+  &::backdrop {
+    background-color: rgb(18 18 16 / 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   dialog.project-dialog,
   dialog.project-dialog::backdrop {
-    transition-duration: 0.1s;
+    transition-duration: 0.05s;
   }
 }
 

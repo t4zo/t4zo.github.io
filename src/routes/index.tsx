@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { HeroSection } from '../components/HeroSection'
+import { GitHubIcon } from '../components/Icons'
 import { ProjectCard } from '../components/ProjectCard'
 import { ProjectDialog } from '../components/ProjectDialog'
 import { PROJECTS, type Project } from '../data/projects'
@@ -88,7 +89,7 @@ function HomePage() {
                 Jeito de trabalhar
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-                Dez anos escrevendo código em Juazeiro-BA para produtos no Brasil, EUA e Europa.
+                Dez anos escrevendo código para produtos digitais no Brasil, EUA e Europa.
               </p>
               <p className="mt-5 font-mono-label text-xs leading-relaxed text-[var(--text-muted)]">
                 React · TypeScript · TanStack · Node.js · Acessibilidade Web
@@ -151,9 +152,10 @@ function HomePage() {
                 href="https://github.com/t4zo"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link text-sm font-semibold text-[var(--text-primary)]"
+                className="editorial-link gap-2 text-sm font-semibold text-[var(--text-primary)]"
               >
-                GitHub (@t4zo) ↗
+                <GitHubIcon className="h-4 w-4" />
+                <span>GitHub (@t4zo) ↗</span>
               </a>
             </div>
           </div>

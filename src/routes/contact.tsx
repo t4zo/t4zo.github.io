@@ -1,12 +1,7 @@
 import { type FormEvent, useRef, useState } from 'react'
 import { Link, createFileRoute } from '@tanstack/react-router'
-import {
-  AlertCircle,
-  ArrowLeft,
-  CheckCircle2,
-  MapPin,
-  Send,
-} from 'lucide-react'
+import { AlertCircle, ArrowLeft, CheckCircle2, Send } from 'lucide-react'
+import { GitHubIcon } from '../components/Icons'
 
 export const Route = createFileRoute('/contact')({
   head: () => ({
@@ -27,6 +22,27 @@ type ContactErrors = {
   email?: string
   message?: string
 }
+
+const TOPICS = ['Novo projeto', 'Oportunidade', 'Consultoria', 'Outro'] as const
+type Topic = (typeof TOPICS)[number]
+
+const CONTACT_INFO = [
+  {
+    label: 'Como posso somar',
+    value:
+      'Arquitetura front-end em React, TypeScript e TanStack, performance web e acessibilidade (WCAG 2.2).',
+  },
+  {
+    label: 'Formato',
+    value:
+      'Atuação remota em produtos do zero, evolução de sistemas ou reforço técnico para times.',
+  },
+  {
+    label: 'Retorno',
+    value:
+      'Resposta direta por e-mail, geralmente em até 1 a 2 dias úteis.',
+  },
+] as const
 
 const CONTACT_ENDPOINT =
   'https://on3xxithejy362fi3nennx7mz40nbouv.lambda-url.us-east-1.on.aws'
@@ -57,6 +73,7 @@ function validateFields(values: {
 }
 
 function ContactPage() {
+  const [topic, setTopic] = useState<Topic>('Novo projeto')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -99,7 +116,7 @@ function ContactPage() {
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
-          message: message.trim(),
+          message: `[Assunto: ${topic}] ${message.trim()}`,
         }),
       })
 
@@ -138,118 +155,177 @@ function ContactPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-        {/* Left open editorial column */}
-        <div className="lg:col-span-5">
-          <h1
-            id="main-title"
-            tabIndex={-1}
-            className="font-display text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl"
-          >
-            Vamos{' '}
-            <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
-              conversar?
-            </span>
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-            Pode mandar contexto do projeto, vaga ou dúvida técnica — respondo direto por e-mail.
-          </p>
+        {/* Left editorial column */}
+        <div className="space-y-8 lg:col-span-5">
+          <div>
+            <h1
+              id="main-title"
+              tabIndex={-1}
+              className="font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl"
+            >
+              Vamos conversar sobre o seu{' '}
+              <span className="font-serif-editorial font-normal italic text-[var(--accent-primary)]">
+                próximo passo?
+              </span>
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
+              Aberto a novos projetos, posições de engenharia e consultorias técnicas. Me conte o contexto e eu respondo direto por e-mail.
+            </p>
+          </div>
 
-          <div className="mt-8 space-y-2 border-t border-[var(--border-subtle)] pt-6">
-            <div className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)]">
-              <MapPin
-                className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
-                aria-hidden="true"
-              />
-              <span>Juazeiro, BA · Remoto</span>
-            </div>
+          <dl className="m-0 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+            {CONTACT_INFO.map((item) => (
+              <div key={item.label} className="py-4">
+                <dt className="font-mono-label text-xs uppercase tracking-wider text-[var(--accent-primary)]">
+                  {item.label}
+                </dt>
+                <dd className="m-0 mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
+          <div className="zine-card p-5">
             <a
               href="https://github.com/t4zo"
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-link text-sm font-semibold text-[var(--text-primary)]"
+              className="group flex items-start gap-3.5 text-[var(--text-primary)] no-underline"
             >
-              github.com/t4zo ↗
+              <GitHubIcon className="mt-0.5 h-5 w-5 text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-primary)]" />
+              <div>
+                <span className="font-display text-sm font-bold group-hover:text-[var(--accent-primary)]">
+                  github.com/t4zo ↗
+                </span>
+                <p className="m-0 mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  Código aberto, experimentos e estudos publicados desde 2016.
+                </p>
+              </div>
             </a>
           </div>
         </div>
 
         {/* Right form column */}
         <div className="zine-card p-6 sm:p-8 lg:col-span-7">
+          <div className="border-b border-[var(--border-subtle)] pb-5">
+            <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">
+              Envie uma mensagem
+            </h2>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              Escolha o assunto e conte rapidamente o que você precisa.
+            </p>
+          </div>
+
           <form
             method="post"
             noValidate
             onSubmit={handleSubmit}
-            className="space-y-5"
+            className="mt-6 space-y-5"
           >
             <div>
-              <label
-                htmlFor="contact-name"
+              <span
+                id="topic-label"
                 className="block font-display text-sm font-bold text-[var(--text-primary)]"
               >
-                Nome
-              </label>
-              <input
-                ref={nameRef}
-                id="contact-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                required
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value)
-                  if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }))
-                }}
-                aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                placeholder="Seu nome"
-                className="mt-2 block min-h-[44px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
-              />
-              {errors.name ? (
-                <p
-                  id="contact-name-error"
-                  className="mt-2 flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)]"
-                >
-                  <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{errors.name}</span>
-                </p>
-              ) : null}
+                Assunto
+              </span>
+              <div
+                role="group"
+                aria-labelledby="topic-label"
+                className="mt-2.5 flex flex-wrap gap-2"
+              >
+                {TOPICS.map((item) => {
+                  const selected = topic === item
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setTopic(item)}
+                      className={`min-h-[44px] rounded-full border px-4 text-xs font-semibold transition-colors cursor-pointer ${
+                        selected
+                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--accent-on-primary)]'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
 
-            <div>
-              <label
-                htmlFor="contact-email"
-                className="block font-display text-sm font-bold text-[var(--text-primary)]"
-              >
-                E-mail
-              </label>
-              <input
-                ref={emailRef}
-                id="contact-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value)
-                  if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }))
-                }}
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                placeholder="voce@exemplo.com"
-                className="mt-2 block min-h-[44px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
-              />
-              {errors.email ? (
-                <p
-                  id="contact-email-error"
-                  className="mt-2 flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)]"
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block font-display text-sm font-bold text-[var(--text-primary)]"
                 >
-                  <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{errors.email}</span>
-                </p>
-              ) : null}
+                  Nome
+                </label>
+                <input
+                  ref={nameRef}
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value)
+                    if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }))
+                  }}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                  placeholder="Seu nome"
+                  className="mt-2 block min-h-[44px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
+                />
+                {errors.name ? (
+                  <p
+                    id="contact-name-error"
+                    className="mt-2 flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)]"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{errors.name}</span>
+                  </p>
+                ) : null}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block font-display text-sm font-bold text-[var(--text-primary)]"
+                >
+                  E-mail
+                </label>
+                <input
+                  ref={emailRef}
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }))
+                  }}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                  placeholder="voce@exemplo.com"
+                  className="mt-2 block min-h-[44px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)]"
+                />
+                {errors.email ? (
+                  <p
+                    id="contact-email-error"
+                    className="mt-2 flex items-center gap-1.5 text-sm font-medium text-[var(--accent-primary)]"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{errors.email}</span>
+                  </p>
+                ) : null}
+              </div>
             </div>
 
             <div>

@@ -1,4 +1,11 @@
-import { useEffect, useId, useRef } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import type { Project } from '../data/projects'
 
@@ -7,219 +14,213 @@ type ProjectDialogProps = {
   onClose: () => void
 }
 
-let cachedSupportsDisplayTransition: boolean | undefined
-
-function canTransitionDisplay(): boolean {
-  if (cachedSupportsDisplayTransition !== undefined) {
-    return cachedSupportsDisplayTransition
-  }
-  if (
-    typeof window === 'undefined' ||
-    !window.CSS?.supports?.('transition-behavior', 'allow-discrete') ||
-    !document.body
-  ) {
-    return false
-  }
-  const probe = document.createElement('div')
-  probe.style.cssText =
-    'transition: display 1s allow-discrete !important; display: block;'
-  document.body.appendChild(probe)
-  getComputedStyle(probe).display
-  probe.style.display = 'none'
-  cachedSupportsDisplayTransition = getComputedStyle(probe).display === 'block'
-  probe.remove()
-  return cachedSupportsDisplayTransition
-}
-
-function supportsTopLayerExit(): boolean {
-  if (typeof window === 'undefined') return false
-  return Boolean(
-    window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay(),
-  )
-}
-
-async function closeTopLayer(dialog: HTMLDialogElement) {
-  if (!dialog.open) return
-  if (!supportsTopLayerExit()) {
-    dialog.setAttribute('data-closing', '')
-    const animations = dialog.getAnimations({ subtree: true })
-    if (animations.length > 0) {
-      await Promise.race([
-        Promise.allSettled(animations.map((a) => a.finished)),
-        new Promise((resolve) => setTimeout(resolve, 1000)),
-      ])
-    }
-    if (!dialog.hasAttribute('data-closing')) return
-    dialog.removeAttribute('data-closing')
-  }
-  dialog.close()
-}
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const closeTimerRef = useRef<number | null>(null)
+  const isClosingRef = useRef(false)
+  const [renderedProject, setRenderedProject] = useState<Project | null>(project)
   const headingId = useId()
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
 
-    if (project && !dialog.open) {
+    if (project) {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current)
+        closeTimerRef.current = null
+      }
+      isClosingRef.current = false
       dialog.removeAttribute('data-closing')
-      dialog.showModal()
-    } else if (!project && dialog.open) {
-      void closeTopLayer(dialog)
+      setRenderedProject(project)
+      if (!dialog.open) {
+        dialog.showModal()
+      }
     }
   }, [project])
+
+  const requestClose = useCallback(() => {
+    const dialog = dialogRef.current
+    if (!dialog || !dialog.open || isClosingRef.current) return
+
+    isClosingRef.current = true
+    dialog.setAttribute('data-closing', '')
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    if (reducedMotion) {
+      dialog.removeAttribute('data-closing')
+      dialog.close()
+      return
+    }
+
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null
+      dialog.removeAttribute('data-closing')
+      if (dialog.open) {
+        dialog.close()
+      }
+    }, 180)
+  }, [])
 
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
 
     const handleClose = () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current)
+        closeTimerRef.current = null
+      }
+      isClosingRef.current = false
       dialog.returnValue = ''
       dialog.removeAttribute('data-closing')
+      setRenderedProject(null)
       onClose()
     }
 
     const handleCancel = (event: Event) => {
       event.preventDefault()
-      void closeTopLayer(dialog)
+      requestClose()
+    }
+
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect()
+      return (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      )
+    }
+
+    let pressedOutside = false
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = isOutside(e)
+    }
+    const onPointerUp = (e: PointerEvent) => {
+      if (pressedOutside && isOutside(e)) {
+        requestClose()
+      }
+      pressedOutside = false
     }
 
     dialog.addEventListener('close', handleClose)
     dialog.addEventListener('cancel', handleCancel)
-
-    let removeLightDismissFallback: (() => void) | undefined
-
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      const isOutside = (e: PointerEvent) => {
-        const r = dialog.getBoundingClientRect()
-        return (
-          e.clientX < r.left ||
-          e.clientX > r.right ||
-          e.clientY < r.top ||
-          e.clientY > r.bottom
-        )
-      }
-      let pressedOutside = false
-      const onPointerDown = (e: PointerEvent) => {
-        pressedOutside = isOutside(e)
-      }
-      const onPointerUp = (e: PointerEvent) => {
-        if (pressedOutside && isOutside(e)) {
-          void closeTopLayer(dialog)
-        }
-        pressedOutside = false
-      }
-      dialog.addEventListener('pointerdown', onPointerDown)
-      dialog.addEventListener('pointerup', onPointerUp)
-      removeLightDismissFallback = () => {
-        dialog.removeEventListener('pointerdown', onPointerDown)
-        dialog.removeEventListener('pointerup', onPointerUp)
-      }
-    }
+    dialog.addEventListener('pointerdown', onPointerDown)
+    dialog.addEventListener('pointerup', onPointerUp)
 
     return () => {
       dialog.removeEventListener('close', handleClose)
       dialog.removeEventListener('cancel', handleCancel)
-      removeLightDismissFallback?.()
+      dialog.removeEventListener('pointerdown', onPointerDown)
+      dialog.removeEventListener('pointerup', onPointerUp)
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current)
+      }
     }
-  }, [onClose])
+  }, [onClose, requestClose])
 
   return (
     <dialog
       ref={dialogRef}
-      {...({ closedby: 'any' } as Record<string, string>)}
       aria-labelledby={headingId}
       className="project-dialog"
     >
-      {project ? (
-        <div>
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-6 py-4 backdrop-blur-sm">
+      {renderedProject ? (
+        <div className="flex flex-col">
+          <div className="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-3.5">
             <span className="font-mono-label text-xs text-[var(--text-muted)]">
-              {project.indexLabel} · {project.context}
+              {renderedProject.indexLabel} · {renderedProject.context}
             </span>
 
             <button
               type="button"
               autoFocus
-              onClick={() => {
-                if (dialogRef.current) void closeTopLayer(dialogRef.current)
-              }}
-              aria-label={`Fechar detalhes de ${project.title}`}
+              onClick={requestClose}
+              aria-label={`Fechar detalhes de ${renderedProject.title}`}
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] cursor-pointer"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="p-6 sm:p-8">
-            <h1
-              id={headingId}
-              className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl"
-            >
-              {project.title}
-            </h1>
+          <div className="grid max-h-[calc(90dvh-4.75rem)] grid-cols-1 gap-6 overflow-y-auto p-6 md:grid-cols-12 md:items-start">
+            {/* Left column: screenshot & stack */}
+            <div className="md:col-span-6">
+              <div className="aspect-[16/10] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)]">
+                <img
+                  src={renderedProject.image}
+                  alt={renderedProject.alt}
+                  width={renderedProject.width}
+                  height={renderedProject.height}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
 
-            <p className="mt-2 text-base font-medium text-[var(--text-primary)]">
-              {project.summary}
-            </p>
-
-            <div className="mt-6 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)]">
-              <img
-                src={project.image}
-                alt={project.alt}
-                width={project.width}
-                height={project.height}
-                className="max-h-80 w-full object-cover object-top"
-              />
+              <p className="mt-4 font-mono-label text-xs text-[var(--text-muted)]">
+                {renderedProject.stack}
+              </p>
             </div>
 
-            <p className="mt-6 text-base leading-relaxed text-[var(--text-secondary)]">
-              {project.details}
-            </p>
+            {/* Right column: title, description, highlights & actions */}
+            <div className="flex flex-col md:col-span-6">
+              <h1
+                id={headingId}
+                className="font-display text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+              >
+                {renderedProject.title}
+              </h1>
 
-            <ul role="list" className="m-0 mt-5 space-y-2 p-0 list-none">
-              {project.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-mono-label text-[var(--accent-primary)]"
+              <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
+                {renderedProject.summary}
+              </p>
+
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {renderedProject.details}
+              </p>
+
+              <ul role="list" className="m-0 mt-4 space-y-2 p-0 list-none">
+                {renderedProject.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-[var(--text-primary)]"
                   >
-                    —
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+                    <span
+                      aria-hidden="true"
+                      className="font-mono-label text-[var(--accent-primary)]"
+                    >
+                      —
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-            <p className="mt-6 border-t border-[var(--border-subtle)] pt-4 font-mono-label text-xs text-[var(--text-muted)]">
-              {project.stack}
-            </p>
+              <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-[var(--border-subtle)] pt-4">
+                <button
+                  type="button"
+                  onClick={requestClose}
+                  className="zine-btn-secondary"
+                >
+                  Fechar
+                </button>
 
-            <div className="mt-6 flex flex-wrap items-center justify-end gap-4">
-              <button
-                type="button"
-                onClick={() => {
-                  if (dialogRef.current) void closeTopLayer(dialogRef.current)
-                }}
-                className="zine-btn-secondary"
-              >
-                Fechar
-              </button>
-
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="zine-btn-primary"
-              >
-                <span>Visitar projeto</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+                <a
+                  href={renderedProject.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="zine-btn-primary"
+                >
+                  <span>Visitar projeto</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
