@@ -35,7 +35,7 @@ export const Route = createRootRoute({
         content:
           'Projetos reais de fintech, tecnologia assistiva, healthtech e educação construídos por Tácio Campos.',
       },
-      { property: 'og:image', content: 'https://t4zo.github.io/assets/images/trustly.png' },
+      { property: 'og:image', content: 'https://taciosc.com/assets/images/trustly.png' },
     ],
     links: [
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=4' },
