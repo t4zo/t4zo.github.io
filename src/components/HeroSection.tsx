@@ -431,7 +431,7 @@ export function HeroSection({
 
             <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
               <p
-                aria-live="polite"
+                aria-live={isAutoPlaying ? 'off' : 'polite'}
                 className="m-0 font-mono-label text-xs text-[var(--text-muted)]"
               >
                 {activeProject.indexLabel} / 0{projects.length} —{' '}
