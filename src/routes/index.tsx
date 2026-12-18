@@ -49,7 +49,7 @@ function HomePage() {
         aria-labelledby="projetos-heading"
         className="mx-auto max-w-6xl px-4 sm:px-6"
       >
-        <div className="border-t border-[var(--border-subtle)] py-16 sm:py-24">
+        <div className="py-16 sm:py-24">
           <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4">
             <h2
               id="projetos-heading"

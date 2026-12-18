@@ -232,7 +232,7 @@ export function HeroSection({
       ref={sectionRef}
       aria-labelledby="main-title"
       onPointerMove={handleSectionPointerMove}
-      className="relative overflow-hidden"
+      className="relative overflow-hidden border-b border-[var(--border-subtle)]"
     >
       {/* Ambient architectural grid & drifting spotlight aura */}
       <div

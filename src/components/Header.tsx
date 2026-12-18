@@ -49,7 +49,7 @@ export function Header() {
         <Link
           to="/"
           aria-label="Tácio Campos — Página inicial"
-          className="group inline-flex h-11 shrink-0 items-center justify-center rounded-xl text-[var(--text-primary)] no-underline"
+          className="group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[var(--text-primary)] no-underline transition-colors hover:bg-[var(--bg-surface-alt)]/70"
         >
           <BrandLogo />
         </Link>
@@ -95,7 +95,7 @@ export function Header() {
       <div
         ref={progressRef}
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 -bottom-px left-0 h-[1.5px] origin-left bg-[var(--accent-teal)]"
+        className="pointer-events-none absolute right-0 -bottom-px left-0 h-[2px] origin-left bg-[var(--accent-primary)]"
         style={{ transform: 'scaleX(0)' }}
       />
     </header>
