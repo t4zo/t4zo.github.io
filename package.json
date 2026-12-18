@@ -1,33 +1,32 @@
 {
-  "name": "taciodesouzacampos",
-  "version": "0.1.0",
+  "name": "t4zo-portfolio",
   "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "export": "next export",
-    "start": "next start"
+    "dev": "vite dev --port 3000",
+    "generate-routes": "vite build",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hookform/resolvers": "^2.9.10",
-    "@tailwindcss/aspect-ratio": "^0.2.1",
-    "axios": "^1.2.1",
-    "eslint-config-next": "^13.0.2",
-    "next": "^13.0.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-hook-form": "^7.42.0",
-    "sass": "^1.35.1",
-    "sharp": "^0.33.2",
-    "zod": "^3.20.2",
-    "zustand": "^4.3.1"
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "lucide-react": "^0.511.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@types/node": "^15.12.2",
-    "@types/react": "^17.0.11",
-    "autoprefixer": "^10.2.6",
-    "postcss": "^8.3.4",
-    "tailwindcss": "^2.1.4",
-    "typescript": "^4.3.2"
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.0"
   }
 }
