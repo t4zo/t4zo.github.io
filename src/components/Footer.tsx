@@ -1,6 +1,13 @@
+import { useEffect, useState } from 'react'
 import { GitHubIcon, LinkedInIcon } from './Icons'
 
 export function Footer() {
+  const [year, setYear] = useState(() => new Date().getFullYear())
+
+  useEffect(() => {
+    setYear(new Date().getFullYear())
+  }, [])
+
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
@@ -14,8 +21,11 @@ export function Footer() {
           >
             /
           </span>
-          <span className="font-mono-label text-xs text-[var(--text-muted)]">
-            2026 ©
+          <span
+            suppressHydrationWarning
+            className="font-mono-label text-xs text-[var(--text-muted)]"
+          >
+            {year} ©
           </span>
         </div>
 

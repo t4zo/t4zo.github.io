@@ -11,14 +11,14 @@ import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import appCss from '../styles/app.css?url'
 
-const COLOR_SCHEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark'){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',s);}}catch(e){}})();`
+const COLOR_SCHEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem('color-scheme')==='dark'){var d=document.documentElement;d.setAttribute('data-theme','dark');d.style.colorScheme='dark';}}catch(e){}})();`
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { name: 'color-scheme', content: 'light dark' },
+      { name: 'color-scheme', content: 'light' },
       { title: 'Tácio de Souza Campos (@t4zo) — Engenheiro de Software' },
       {
         name: 'description',

@@ -97,7 +97,7 @@ function HomePage() {
 
             <div className="lg:col-span-9">
               <p className="m-0 font-display text-xl leading-[1.35] font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl lg:text-[1.75rem]">
-                Construo produtos para web e mobile há dez anos — tanto tirando ideias do zero quanto evoluindo fluxos críticos em produção.{' '}
+                Construo produtos para web e mobile — tanto tirando ideias do zero quanto evoluindo fluxos críticos em produção.{' '}
                 <span className="font-normal text-[var(--text-secondary)]">
                   Meu foco é entregar soluções rápidas, acessíveis e apoiadas em{' '}
                 </span>

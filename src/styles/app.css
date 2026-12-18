@@ -29,7 +29,7 @@
   --accent-primary-light: #BC3F17;
   --accent-primary-dark: #FF7E47;
   --accent-on-primary-light: #FFFDF8;
-  --accent-on-primary-dark: #171614;
+  --accent-on-primary-dark: #FFFFFF;
   --accent-soft-light: #FCE8DF;
   --accent-soft-dark: #331D14;
   --accent-teal-light: #0F6B63;
@@ -53,22 +53,6 @@
   --accent-teal: var(--accent-teal-light);
   --scroll-thumb: var(--scroll-thumb-light);
 
-  @media (prefers-color-scheme: dark) {
-    --bg-canvas: var(--bg-canvas-dark);
-    --bg-surface: var(--bg-surface-dark);
-    --bg-surface-alt: var(--bg-surface-alt-dark);
-    --text-primary: var(--text-primary-dark);
-    --text-secondary: var(--text-secondary-dark);
-    --text-muted: var(--text-muted-dark);
-    --border-subtle: var(--border-subtle-dark);
-    --border-strong: var(--border-strong-dark);
-    --accent-primary: var(--accent-primary-dark);
-    --accent-on-primary: var(--accent-on-primary-dark);
-    --accent-soft: var(--accent-soft-dark);
-    --accent-teal: var(--accent-teal-dark);
-    --scroll-thumb: var(--scroll-thumb-dark);
-  }
-
   @supports (color: light-dark(white, black)) {
     --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
     --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
@@ -88,14 +72,30 @@
   --shadow-card: 0 1px 2px rgb(23 22 20 / 0.04);
   --shadow-card-hover: 0 14px 32px rgb(23 22 20 / 0.09);
 
-  color-scheme: light dark;
+  color-scheme: light;
   accent-color: var(--accent-primary);
 
-  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+  &:is([data-theme="dark"]) {
     color-scheme: dark;
+
+    @supports not (color: light-dark(white, black)) {
+      --bg-canvas: var(--bg-canvas-dark);
+      --bg-surface: var(--bg-surface-dark);
+      --bg-surface-alt: var(--bg-surface-alt-dark);
+      --text-primary: var(--text-primary-dark);
+      --text-secondary: var(--text-secondary-dark);
+      --text-muted: var(--text-muted-dark);
+      --border-subtle: var(--border-subtle-dark);
+      --border-strong: var(--border-strong-dark);
+      --accent-primary: var(--accent-primary-dark);
+      --accent-on-primary: var(--accent-on-primary-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --accent-teal: var(--accent-teal-dark);
+      --scroll-thumb: var(--scroll-thumb-dark);
+    }
   }
 
-  &:has(> head > meta[name="color-scheme"][content="light"]) {
+  &:is([data-theme="light"]) {
     color-scheme: light;
   }
 }

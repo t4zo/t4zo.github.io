@@ -3,29 +3,21 @@ import { Moon, Sun } from 'lucide-react'
 
 type Scheme = 'light' | 'dark'
 
-function getSystemScheme(): Scheme {
-  if (typeof window === 'undefined') return 'light'
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light'
-}
-
-function getEffectiveScheme(): Scheme {
+function getStoredScheme(): Scheme {
   if (typeof window === 'undefined') return 'light'
   try {
-    const stored = window.localStorage.getItem('color-scheme')
-    if (stored === 'light' || stored === 'dark') return stored
+    return window.localStorage.getItem('color-scheme') === 'dark'
+      ? 'dark'
+      : 'light'
   } catch {
-    // Ignore storage access errors
+    return 'light'
   }
-  return getSystemScheme()
 }
 
-function applySchemeMeta(value: 'light' | 'dark' | 'light dark') {
-  const meta = document.querySelector('meta[name="color-scheme"]')
-  if (meta) {
-    meta.setAttribute('content', value)
-  }
+function applySchemeMeta(value: Scheme) {
+  const root = document.documentElement
+  root.setAttribute('data-theme', value)
+  root.style.colorScheme = value
 }
 
 export function ThemeToggle() {
@@ -33,55 +25,38 @@ export function ThemeToggle() {
   const [resolvedScheme, setResolvedScheme] = useState<Scheme>('light')
 
   useEffect(() => {
+    const initial = getStoredScheme()
+    applySchemeMeta(initial)
+    setResolvedScheme(initial)
     setMounted(true)
-    setResolvedScheme(getEffectiveScheme())
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-    const syncScheme = () => {
-      setResolvedScheme(getEffectiveScheme())
-    }
 
     const handleStorage = (event: StorageEvent) => {
       if (event.key === 'color-scheme') {
-        const stored = event.newValue
-        applySchemeMeta(
-          stored === 'light' || stored === 'dark' ? stored : 'light dark',
-        )
-        syncScheme()
+        const next: Scheme = event.newValue === 'dark' ? 'dark' : 'light'
+        applySchemeMeta(next)
+        setResolvedScheme(next)
       }
     }
 
-    mediaQuery.addEventListener('change', syncScheme)
     window.addEventListener('storage', handleStorage)
-
     return () => {
-      mediaQuery.removeEventListener('change', syncScheme)
       window.removeEventListener('storage', handleStorage)
     }
   }, [])
 
   function handleToggle() {
-    const current = getEffectiveScheme()
-    const target: Scheme = current === 'dark' ? 'light' : 'dark'
-    const system = getSystemScheme()
-
+    const next: Scheme = resolvedScheme === 'dark' ? 'light' : 'dark'
     try {
-      if (target === system) {
-        window.localStorage.removeItem('color-scheme')
-        applySchemeMeta('light dark')
-      } else {
-        window.localStorage.setItem('color-scheme', target)
-        applySchemeMeta(target)
-      }
+      window.localStorage.setItem('color-scheme', next)
     } catch {
-      applySchemeMeta(target)
+      // Ignore storage access errors
     }
-
-    setResolvedScheme(target)
+    applySchemeMeta(next)
+    setResolvedScheme(next)
   }
 
   const label = !mounted
-    ? 'Alternar tema claro ou escuro'
+    ? 'Mudar para tema escuro'
     : resolvedScheme === 'dark'
       ? 'Mudar para tema claro'
       : 'Mudar para tema escuro'
