@@ -1,0 +1,1 @@
+import{t}from"./index-A_S-FWHz.js";var e=t;export{e as component};
