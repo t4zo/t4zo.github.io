@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # A 1.172 do router gera erro de hidratação na página 404. Atualize à mão,
+      # conferindo uma URL inexistente no navegador.
+      - dependency-name: '@tanstack/react-router'
+      - dependency-name: '@tanstack/react-start'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - '*'
