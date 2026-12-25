@@ -1,0 +1,1 @@
+import{t as e}from"./index-DKdo7gkg.js";var t=e;export{t as component};
