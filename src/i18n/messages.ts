@@ -142,6 +142,7 @@ const pt = {
     sent: 'Mensagem enviada! Já já ela pousa na minha caixa de entrada.',
     failed: 'O servidor piscou agora — tente novamente em instantes.',
     tooFast: 'Foi rápido demais pro filtro de spam. Tente de novo em alguns segundos.',
+    suspicious: 'O filtro de spam estranhou o preenchimento e a mensagem não foi enviada. Clique em enviar de novo.',
   },
 
   notFound: {
@@ -295,6 +296,7 @@ const en: Messages = {
     sent: 'Message sent! It’ll land in my inbox shortly.',
     failed: 'The server blinked — please try again in a moment.',
     tooFast: 'That was too quick for the spam filter. Try again in a few seconds.',
+    suspicious: 'Something looked off to the spam filter and your message wasn’t sent. Please press send again.',
   },
 
   notFound: {
