@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
+import { useMessages } from '../i18n/locale'
 
 type Scheme = 'light' | 'dark'
 
@@ -21,6 +22,7 @@ function applySchemeMeta(value: Scheme) {
 }
 
 export function ThemeToggle() {
+  const t = useMessages()
   const [mounted, setMounted] = useState(false)
   const [resolvedScheme, setResolvedScheme] = useState<Scheme>('light')
 
@@ -55,11 +57,8 @@ export function ThemeToggle() {
     setResolvedScheme(next)
   }
 
-  const label = !mounted
-    ? 'Mudar para tema escuro'
-    : resolvedScheme === 'dark'
-      ? 'Mudar para tema claro'
-      : 'Mudar para tema escuro'
+  const label =
+    mounted && resolvedScheme === 'dark' ? t.header.toLight : t.header.toDark
 
   return (
     <button

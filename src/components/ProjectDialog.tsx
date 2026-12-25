@@ -8,6 +8,8 @@ import {
 } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import type { Project } from '../data/projects'
+import { useMessages } from '../i18n/locale'
+import { Technologies } from './Technologies'
 
 type ProjectDialogProps = {
   project: Project | null
@@ -18,6 +20,7 @@ const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
+  const t = useMessages().projects
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeTimerRef = useRef<number | null>(null)
   const isClosingRef = useRef(false)
@@ -143,7 +146,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
               type="button"
               autoFocus
               onClick={requestClose}
-              aria-label={`Fechar detalhes de ${renderedProject.title}`}
+              aria-label={t.closeOf(renderedProject.title)}
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] cursor-pointer"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -163,9 +166,10 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
                 />
               </div>
 
-              <p className="mt-4 font-mono-label text-xs text-[var(--text-muted)]">
-                {renderedProject.stack}
-              </p>
+              <Technologies
+                items={renderedProject.technologies}
+                className="mt-4 text-xs"
+              />
             </div>
 
             {/* Right column: title, description, highlights & actions */}
@@ -208,18 +212,20 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
                   onClick={requestClose}
                   className="zine-btn-secondary"
                 >
-                  Fechar
+                  {t.close}
                 </button>
 
-                <a
-                  href={renderedProject.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="zine-btn-primary"
-                >
-                  <span>Visitar projeto</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                {renderedProject.link ? (
+                  <a
+                    href={renderedProject.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="zine-btn-primary"
+                  >
+                    <span>{t.visitProject}</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
