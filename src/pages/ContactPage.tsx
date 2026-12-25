@@ -53,13 +53,14 @@ export function ContactPage() {
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<ContactErrors>({})
   const [status, setStatus] = useState<
-    'idle' | 'sending' | 'slow' | 'sent' | 'failed' | 'tooFast'
+    'idle' | 'sending' | 'slow' | 'sent' | 'failed' | 'tooFast' | 'suspicious'
   >('idle')
   const submitting = status === 'sending' || status === 'slow'
 
   const nameRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
   const messageRef = useRef<HTMLTextAreaElement>(null)
+  const honeypotRef = useRef<HTMLInputElement>(null)
   const openedAtRef = useRef(0)
 
   useEffect(() => {
@@ -94,11 +95,12 @@ export function ContactPage() {
       return
     }
 
-    // Honeypot: people never see this field. A bot that fills it in gets the
-    // usual thank-you, and nothing is sent.
-    if (new FormData(event.currentTarget).get('website')) {
-      clearForm()
-      setStatus('sent')
+    // Honeypot: people never see this field, but browser autofill and password
+    // managers can still fill it in. So never claim the message was sent: empty
+    // the field, keep what was typed and let the person send again.
+    if (honeypotRef.current?.value) {
+      honeypotRef.current.value = ''
+      setStatus('suspicious')
       return
     }
     if (performance.now() - openedAtRef.current < MIN_FILL_MS) {
@@ -209,11 +211,18 @@ export function ContactPage() {
             className="mt-3.5 space-y-3.5"
           >
             <div aria-hidden="true" className="visually-hidden">
+              {/* The name must not look like a profile field (website, company,
+                  phone...), or autofill treats it as one. */}
               <input
+                ref={honeypotRef}
                 type="text"
-                name="website"
+                name="topic_notes"
                 tabIndex={-1}
                 autoComplete="off"
+                data-1p-ignore
+                data-bwignore
+                data-lpignore="true"
+                data-form-type="other"
               />
             </div>
 
@@ -385,7 +394,9 @@ export function ContactPage() {
                     {status === 'slow' ? t.sendingSlow : t.sendingStatus}
                   </p>
                 ) : null}
-                {status === 'failed' || status === 'tooFast' ? (
+                {status === 'failed' ||
+                status === 'tooFast' ||
+                status === 'suspicious' ? (
                   <p className="m-0 flex items-center gap-2 text-xs font-medium text-[var(--accent-primary)]">
                     <AlertCircle
                       className="h-4 w-4 shrink-0"
