@@ -34,7 +34,7 @@ const trustly: ProjectEntry = {
   width: 1280,
   height: 829,
   link: 'https://www.trustly.com',
-  technologies: ['Open Banking', 'Front-end', 'Back-end'],
+  technologies: ['React', 'Open Banking'],
   bentoSpan: 'wide',
   text: {
     pt: {
