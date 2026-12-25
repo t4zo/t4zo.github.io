@@ -1,0 +1,1 @@
+import{t}from"./ContactPage-BTIiVX5l.js";var e=t;export{e as component};

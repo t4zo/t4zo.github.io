@@ -1,0 +1,88 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "sitemap": {
+        "alternateRefs": [
+          {
+            "href": "https://taciosc.com/",
+            "hreflang": "pt-BR"
+          },
+          {
+            "href": "https://taciosc.com/en/",
+            "hreflang": "en"
+          },
+          {
+            "href": "https://taciosc.com/",
+            "hreflang": "x-default"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/en/",
+      "sitemap": {
+        "alternateRefs": [
+          {
+            "href": "https://taciosc.com/",
+            "hreflang": "pt-BR"
+          },
+          {
+            "href": "https://taciosc.com/en/",
+            "hreflang": "en"
+          },
+          {
+            "href": "https://taciosc.com/",
+            "hreflang": "x-default"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/contact/",
+      "sitemap": {
+        "alternateRefs": [
+          {
+            "href": "https://taciosc.com/contact/",
+            "hreflang": "pt-BR"
+          },
+          {
+            "href": "https://taciosc.com/en/contact/",
+            "hreflang": "en"
+          },
+          {
+            "href": "https://taciosc.com/contact/",
+            "hreflang": "x-default"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/en/contact/",
+      "sitemap": {
+        "alternateRefs": [
+          {
+            "href": "https://taciosc.com/contact/",
+            "hreflang": "pt-BR"
+          },
+          {
+            "href": "https://taciosc.com/en/contact/",
+            "hreflang": "en"
+          },
+          {
+            "href": "https://taciosc.com/contact/",
+            "hreflang": "x-default"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/404",
+      "sitemap": {
+        "exclude": true
+      }
+    }
+  ],
+  "host": "https://taciosc.com",
+  "lastBuilt": "2026-12-25T16:18:40.680Z"
+}
