@@ -1,0 +1,1 @@
+import{t}from"./ContactPage-DMXwj1-q.js";var e=t;export{e as component};
