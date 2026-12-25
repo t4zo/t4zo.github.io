@@ -533,6 +533,68 @@ body {
   }
 }
 
+/* Contact form: sending and sent feedback */
+.send-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background-color: var(--accent-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes send-progress {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+
+  @keyframes send-plane {
+    0% {
+      opacity: 0;
+      transform: translate(-14px, 10px);
+    }
+    35%,
+    55% {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(16px, -14px);
+    }
+  }
+
+  @keyframes sent-stroke {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .send-progress {
+    width: 33.4%;
+    animation: send-progress 1.4s ease-in-out infinite;
+  }
+
+  .send-plane {
+    animation: send-plane 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .sent-stroke {
+    stroke-dasharray: 1;
+    animation: sent-stroke 380ms ease-out both;
+  }
+
+  .sent-stroke-check {
+    animation-delay: 260ms;
+  }
+}
+
 /* Native Dialog: flicker-free fade/scale without allow-discrete unmount race */
 dialog.project-dialog {
   margin: auto;

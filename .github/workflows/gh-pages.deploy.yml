@@ -11,51 +11,64 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
+  # Roda em toda PR e em todo push na main.
   build:
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-
-    strategy:
-      matrix:
-        node-version: [22.x]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install packages
         run: npm ci
 
+      - name: Check types
+        run: npm run typecheck
+
       - name: Build project
         run: npm run build
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload the built site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
         with:
-          name: artifact
+          name: site
           path: dist/client
+          if-no-files-found: error
+          # Sem isto o .nojekyll fica de fora.
+          include-hidden-files: true
 
+  # Só a main publica, e só o que saiu do build.
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
-          name: artifact
-
-      - name: Add .nojekyll file
-        run: touch ./.nojekyll
+          name: site
+          path: site
 
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: .
+          folder: site

@@ -14,6 +14,8 @@ import {
   Play,
 } from 'lucide-react'
 import type { Project } from '../data/projects'
+import { useLocale, useMessages } from '../i18n/locale'
+import { PATHS } from '../i18n/paths'
 
 type HeroSectionProps = {
   projects: Project[]
@@ -33,6 +35,9 @@ export function HeroSection({
   projects,
   onInspectProject,
 }: HeroSectionProps) {
+  const locale = useLocale()
+  const messages = useMessages()
+  const t = messages.hero
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const [isInteracting, setIsInteracting] = useState(false)
@@ -260,9 +265,9 @@ export function HeroSection({
               tabIndex={-1}
               className="hero-beat-1 font-display text-4xl leading-[1.06] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem]"
             >
-              Transformo problemas complexos em aplicações que{' '}
+              {t.title}{' '}
               <span className="relative inline-block font-serif-editorial font-normal italic text-[var(--accent-primary)]">
-                dão gosto de usar.
+                {t.titleAccent}
                 <svg
                   viewBox="0 0 300 14"
                   fill="none"
@@ -280,16 +285,16 @@ export function HeroSection({
             </h1>
 
             <p className="hero-beat-2 mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              Sou Tácio de Souza Campos, engenheiro de software desde 2016. Construo produtos digitais rápidos, acessíveis e fáceis de manter — do primeiro rascunho até a produção.
+              {t.intro}
             </p>
 
             {/* Clean Asymmetric Editorial Action Row */}
             <div className="hero-beat-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
-                to="/contact"
+                to={PATHS.contact[locale]}
                 className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-5 py-2.5 font-display text-sm font-bold text-[var(--accent-on-primary)] no-underline transition-all duration-150 hover:brightness-105 active:translate-y-px"
               >
-                <span>Entrar em contato</span>
+                <span>{t.contact}</span>
                 <ArrowUpRight
                   className="h-4 w-4 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                   aria-hidden="true"
@@ -297,11 +302,11 @@ export function HeroSection({
               </Link>
 
               <a
-                href="#projetos"
+                href={`#${messages.projects.anchor}`}
                 className="group inline-flex min-h-[46px] items-center gap-2 px-1 font-display text-sm font-bold text-[var(--text-primary)] no-underline transition-colors hover:text-[var(--accent-primary)]"
               >
                 <span className="underline decoration-[var(--border-strong)]/35 decoration-[1.5px] underline-offset-[6px] transition-colors group-hover:decoration-[var(--accent-primary)]">
-                  Ver projetos
+                  {t.seeProjects}
                 </span>
                 <ArrowDown
                   className="h-4 w-4 shrink-0 text-[var(--accent-primary)] transition-transform duration-200 motion-safe:group-hover:translate-y-0.5"
@@ -434,7 +439,8 @@ export function HeroSection({
                 aria-live={isAutoPlaying ? 'off' : 'polite'}
                 className="m-0 font-mono-label text-xs text-[var(--text-muted)]"
               >
-                {activeProject.indexLabel} / 0{projects.length} —{' '}
+                {activeProject.indexLabel} /{' '}
+                {String(projects.length).padStart(2, '0')} —{' '}
                 <span className="font-medium text-[var(--text-primary)]">
                   {activeProject.title}
                 </span>
@@ -445,22 +451,18 @@ export function HeroSection({
                   <button
                     type="button"
                     onClick={() => setIsPaused((prev) => !prev)}
-                    aria-label={
-                      isPaused
-                        ? 'Retomar rotação automática dos projetos'
-                        : 'Pausar rotação automática dos projetos'
-                    }
+                    aria-label={isPaused ? t.resumeLabel : t.pauseLabel}
                     className="inline-flex min-h-[44px] items-center gap-1 border-0 bg-transparent p-0 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     {isPaused ? (
                       <>
                         <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Animar</span>
+                        <span>{t.resume}</span>
                       </>
                     ) : (
                       <>
                         <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Pausar</span>
+                        <span>{t.pause}</span>
                       </>
                     )}
                   </button>
@@ -469,10 +471,10 @@ export function HeroSection({
                 <button
                   type="button"
                   onClick={shuffleNext}
-                  aria-label="Mostrar próximo projeto na pilha"
+                  aria-label={t.nextLabel}
                   className="group inline-flex min-h-[44px] items-center gap-1 border-0 bg-transparent p-0 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] cursor-pointer"
                 >
-                  <span>Próximo</span>
+                  <span>{t.next}</span>
                   <ChevronRight
                     className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5"
                     aria-hidden="true"
@@ -485,9 +487,9 @@ export function HeroSection({
                   className="editorial-link border-0 bg-transparent p-0 text-xs font-semibold text-[var(--accent-primary)] cursor-pointer"
                 >
                   <span>
-                    Detalhes{' '}
+                    {messages.projects.details}{' '}
                     <span className="visually-hidden">
-                      de {activeProject.title}
+                      {messages.projects.detailsOf(activeProject.title)}
                     </span>
                   </span>
                 </button>

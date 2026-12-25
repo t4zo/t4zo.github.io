@@ -7,7 +7,7 @@ import { NotFoundPage } from '../components/NotFoundPage'
 export const Route = createFileRoute('/$')({
   head: () => ({
     meta: [
-      { title: 'Página não encontrada | Tácio de Souza Campos (@t4zo)' },
+      { title: 'Erro 404 · Error 404 | Tácio de Souza Campos (@t4zo)' },
       { name: 'robots', content: 'noindex' },
     ],
   }),

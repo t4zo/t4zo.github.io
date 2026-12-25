@@ -8,6 +8,12 @@ import {
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import { NotFoundPage } from '../components/NotFoundPage'
+import {
+  LOCALE_INIT_SCRIPT,
+  LocaleContext,
+  useRouteLocale,
+} from '../i18n/locale'
+import { HTML_LANG, SITE_URL } from '../i18n/paths'
 import appCss from '../styles/app.css?url'
 
 const COLOR_SCHEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem('color-scheme')==='dark'){var d=document.documentElement;d.setAttribute('data-theme','dark');d.style.colorScheme='dark';}}catch(e){}})();`
@@ -18,24 +24,11 @@ export const Route = createRootRoute({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'color-scheme', content: 'light' },
-      { title: 'Tácio de Souza Campos (@t4zo) — Engenheiro de Software' },
-      {
-        name: 'description',
-        content:
-          'Portfólio de Tácio de Souza Campos (@t4zo): engenharia de software full-stack — front-end em React/TypeScript e back-end em JavaScript/Node.js e .NET.',
-      },
       { property: 'og:type', content: 'website' },
-      { property: 'og:locale', content: 'pt_BR' },
-      {
-        property: 'og:title',
-        content: 'Tácio de Souza Campos (@t4zo) — Engenheiro de Software',
-      },
-      {
-        property: 'og:description',
-        content:
-          'Projetos reais de fintech, tecnologia assistiva, healthtech e educação construídos por Tácio Campos.',
-      },
-      { property: 'og:image', content: 'https://taciosc.com/assets/images/trustly.png' },
+      { property: 'og:image', content: `${SITE_URL}/og.jpg` },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=4' },
@@ -59,17 +52,21 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+  const locale = useRouteLocale()
+
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang={HTML_LANG[locale]} suppressHydrationWarning>
       <head>
         <HeadContent />
         <script
-          dangerouslySetInnerHTML={{ __html: COLOR_SCHEME_INIT_SCRIPT }}
+          dangerouslySetInnerHTML={{
+            __html: LOCALE_INIT_SCRIPT + COLOR_SCHEME_INIT_SCRIPT,
+          }}
         />
       </head>
       <body>
         <div className="paper-grain" aria-hidden="true" />
-        {children}
+        <LocaleContext value={locale}>{children}</LocaleContext>
         <Scripts />
       </body>
     </html>
