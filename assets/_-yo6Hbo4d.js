@@ -1,1 +1,0 @@
-import{t}from"./index-B5TM-EWC.js";var e=t;export{e as component};

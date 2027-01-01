@@ -1,0 +1,1 @@
+import{t}from"./ContactPage-CRehkuxw.js";var e=t;export{e as component};
